@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 @media(min-width:1024px){.hdr__in{gap:20px}}
 @media(min-width:1024px) and (max-width:1199px){.nav{gap:20px}.lang{margin-left:20px;gap:10px}}
 
-.hero{--av:clamp(76px,16vw,150px);--nk:.108;padding:78px 0 8px}
+.hero{--av:clamp(76px,16vw,150px);--nk:.112;padding:78px 0 8px}
 .hero__in{display:grid;grid-template-columns:var(--av) minmax(0,1fr);column-gap:16px;grid-template-areas:"pic role" "pic name" "lead lead" "ask ask";width:100%}
 .hero__text{display:contents}
 .hero__pic{grid-area:pic;margin:0;align-self:center}
@@ -101,13 +101,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .hero__role{grid-area:role;align-self:end;text-transform:none;letter-spacing:.01em;font-size:13px;line-height:1.35}
 .hero__name{grid-area:name;align-self:start;white-space:nowrap;font-size:min(64px,calc((100vw - 2 * var(--pad) - var(--av) - 16px) * var(--nk)));line-height:1.02;margin:6px 0 0}
 .hero__lead{grid-area:lead;margin-top:20px}
-.hero__lead .display{font-size:clamp(21px,4.4vw,30px);line-height:1.22}
+.hero__lead .display{font-size:clamp(19px,4.8vw,30px);line-height:1.22}
 .hero__lead p{display:none}
 .hero__ask{grid-area:ask;margin-top:20px}
 @media(max-width:599px){
   .hero{min-height:calc(100svh - 71px - env(safe-area-inset-bottom));display:flex;padding-bottom:14px}
-  .hero__in{grid-template-rows:auto auto auto 1fr}
-  .hero__ask{align-self:end}
 }
 @media(max-width:599px) and (max-height:620px){
   .hero{padding-top:70px}
@@ -116,11 +114,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .hero{--av:64px}
   .ask__lead{display:none}
   .way{padding:8px 0}
-  html[lang=hy] .hero__lead .display{font-size:17px}
   html[lang=hy] .way__s{display:none}
 }
-html[lang=en] .hero{--nk:.116}
-html[lang=hy] .hero{--nk:.112}
+
 .ask__lead{font-size:15px;color:var(--slate);margin-top:6px}
 .ways{display:grid;margin-top:10px;border-top:1px solid var(--line)}
 .way{display:grid;grid-template-columns:1fr 16px;align-items:center;column-gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -155,7 +151,6 @@ html[lang=hy] .hero{--nk:.112}
 @media(max-width:1023px){.hero__pic figcaption{display:none}}
 
 html[lang=hy] body{line-height:1.42}
-html[lang=hy] .hero__lead .display{font-size:clamp(19px,4.1vw,28px);line-height:1.22}
 html[lang=hy] .hero__lead p{font-size:15px}
 html[lang=hy] .way__t{font-size:15px}
 html[lang=hy] .way__s{font-size:12px}
