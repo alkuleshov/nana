@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--@HEAD-->
+<title>Нана Кулиджанова — арт-консультант в гостиничном сегменте, производство и комплектация</title>
+<meta name="description" content="Закрываю арт-часть отелей, ресторанов и интерьеров под ключ: от технической концепции и работы с авторами до цветопробы, производства рам и поставки тиража к дате открытия.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://nanakulidzhanova.studio/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://nanakulidzhanova.studio/">
+<meta property="og:title" content="Нана Кулиджанова — арт-консультант в гостиничном сегменте">
+<meta property="og:description" content="Арт-программы для отелей, ресторанов и интерьеров: концепция, авторы, контроль печати, собственное производство. Тиражи от 20 до 200+ работ в срок.">
+<meta property="og:image" content="https://nanakulidzhanova.studio/img/nana-portrait.jpg">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181A1F'/%3E%3Ctext x='32' y='41' font-family='Futura,Jost,sans-serif' font-size='22' font-weight='500' letter-spacing='2' text-anchor='middle' fill='%23FFFFFF'%3E@@FAV@@%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-armenian@5/index.css">
+<!--@JSONLD-->
+<style>
+/* «Код бренда»: холодный архитектурный минимализм. Без градиентов, теней и скруглений больше 2 px. */
+:root{
+  --bg:#FFFFFF; --block:#F4F5F7; --ink:#181A1F; --slate:#6B7280; --line:#E2E5E9; --accent:#2C3E50;
+  --r:2px; --pad:clamp(20px,5vw,64px); --max:1320px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --f:"Jost Variable","Jost","Noto Sans Armenian Variable","Futura PT","Futura",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f);font-weight:380;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* типографика по «Коду бренда» */
+.wordmark{font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.cap{font-size:13px;line-height:1.4;color:var(--slate)}
+.label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:450}
+.label b{font-weight:500;color:var(--ink)}
+.display{font-size:clamp(28px,3vw,40px);line-height:1.15;font-weight:350;letter-spacing:-.01em;color:var(--ink)}
+.h2{font-size:clamp(20px,1.8vw,24px);line-height:1.25;font-weight:500;color:var(--ink)}
+.txt{font-size:16px;line-height:1.5;color:var(--ink)}
+.txt-s{font-size:15px;line-height:1.5;color:var(--slate)}
+
+/* появление */
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-reveal].is-visible{opacity:1;transform:none}
+
+/* кнопки: плоские, радиус 2 px */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:var(--r);font-size:15px;font-weight:450;letter-spacing:.02em;transition:background .25s,color .25s,border-color .25s}
+.btn--accent{background:var(--accent);color:#fff}
+.btn--accent:hover{background:var(--ink)}
+.btn--line{border:1px solid var(--ink);color:var(--ink)}
+.btn--line:hover{background:var(--ink);color:#fff}
+.btn--sm{height:40px;padding:0 16px;font-size:14px}
+
+/* шапка */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.96);transition:border-color .3s;border-bottom:1px solid transparent}
+.hdr.is-scrolled{border-bottom-color:var(--line)}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.hdr .wordmark{font-size:13px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.hdr.show-name .wordmark{opacity:1;visibility:visible}
+.lang{display:flex;gap:14px;margin-left:auto;margin-right:14px;font-size:12px;letter-spacing:.12em;color:var(--slate)}
+.lang a{padding:6px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.nav{display:none}
+.nav a:not(.btn){font-size:14px;color:var(--ink);padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s}
+.nav a:not(.btn):hover{border-bottom-color:var(--ink)}
+@media(min-width:1024px){.nav{display:flex;align-items:center;gap:32px;margin-left:auto}.lang{margin-left:32px;margin-right:0}.hdr__in{height:72px}.hdr__m{display:none}}
+@media(max-width:1023px){
+  .hdr__in{gap:10px}
+  .hdr .wordmark{font-size:11px;letter-spacing:.05em;white-space:nowrap}
+  .lang{gap:9px;margin-right:0;font-size:11.5px}
+  .hdr__m{padding:0 13px}
+}
+@media(max-width:340px){.hdr .wordmark{display:none}}
+.mnav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:6px var(--pad) 20px;display:grid}
+.mnav[hidden]{display:none}
+.mnav a:not(.btn){font-size:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.mnav .btn{margin-top:16px;width:100%}
+@media(min-width:1024px){.mnav{display:none!important}}
+.totop{position:fixed;right:max(12px,calc((100vw - var(--max))/2 + var(--pad) - 52px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:55;width:44px;height:44px;border:1px solid var(--ink);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;border-radius:var(--r);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,background .25s,color .25s}
+.totop .ico{transform:rotate(-90deg)}
+.totop.is-on{opacity:1;visibility:visible}
+.totop:hover{background:var(--ink);color:#fff}
+@media(min-width:1024px){.totop{bottom:28px;right:28px}}
+@media(min-width:1024px){.hdr__in{gap:20px}}
+@media(min-width:1024px) and (max-width:1199px){.nav{gap:20px}.lang{margin-left:20px;gap:10px}}
+
+/* ═══ первый экран ═══ */
+.hero{min-height:100vh;min-height:100svh;display:flex;padding:76px 0 20px}
+.hero__in{display:flex;flex-direction:column;width:100%}
+.hero__text{display:contents}
+.hero__role{order:1}
+.hero__name{order:2;font-size:calc((100vw - 2 * var(--pad)) * .104);line-height:.98;margin:10px 0 18px}
+.hero__pic{order:3;margin:0 0 20px}
+.hero__pic img{width:100%;aspect-ratio:4/3;max-height:26svh;object-fit:cover;object-position:50% 18%}
+.hero__ask{order:4}
+.hero__lead{order:5;margin-top:22px}
+.hero__lead .display{font-size:24px}
+.hero__lead p{margin-top:10px}
+.ask__lead{font-size:15px;color:var(--slate);margin-top:6px}
+.ways{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+.way{display:grid;grid-template-columns:1fr 16px;align-items:center;column-gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.way__t{font-size:15.5px;color:var(--ink);line-height:1.3;transition:color .25s}
+.way__s{grid-row:2;font-size:12.5px;color:var(--slate);line-height:1.35}
+.way .ico{grid-row:1/span 2;grid-column:2;width:15px;height:15px;color:var(--slate);transition:transform .3s var(--ease),color .25s}
+.way:hover .way__t,.way:hover .ico{color:var(--accent)}
+.way:hover .ico{transform:translateX(3px)}
+@media(min-width:1024px){
+  .hero{height:100vh;height:100svh;min-height:640px;padding:92px 0 24px}
+  .hero__in{height:100%}
+  .hero__in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:stretch}
+  .hero__text{display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
+  .hero__name{font-size:min(10.6cqi,10svh)}
+  .hero__role,.hero__name,.hero__lead,.hero__ask{order:0}
+  .hero__name{margin:12px 0 20px}
+  .hero__lead{margin:0 0 24px}
+  .hero__lead .display{font-size:clamp(26px,min(2.6vw,5.2svh),40px)}
+  .hero__lead p{max-width:34em;color:var(--slate)}
+  .way{grid-template-columns:auto 1fr 16px;column-gap:16px;padding:12px 0}
+  .way__s{grid-row:1;grid-column:2;text-align:right}
+  .way .ico{grid-row:1;grid-column:3}
+  .hero__pic{order:0;margin:0;display:flex;flex-direction:column;min-height:0}
+  .hero__ph{position:relative;flex:1;min-height:0}
+  .hero__pic img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-position:50% 30%}
+  .hero__pic figcaption{margin-top:10px}
+}
+@media(max-width:1023px){.hero__pic figcaption{display:none}}
+/* армянский: глифы выше и шире, поэтому первый экран собран плотнее */
+html[lang=hy] body{line-height:1.42}
+html[lang=hy] .hero__name{font-size:calc((100vw - 2 * var(--pad)) * .088)}
+html[lang=hy] .hero__lead .display{font-size:21px;line-height:1.2}
+html[lang=hy] .hero__lead p{font-size:15px}
+html[lang=hy] .way__t{font-size:15px}
+html[lang=hy] .way__s{font-size:12px}
+@media(max-width:1023px){html[lang=hy] .hero__pic img{max-height:19svh}html[lang=hy] .hero__lead{margin-top:16px}html[lang=hy] .hero__lead p{margin-top:6px}html[lang=hy] .way{padding:9px 0}}
+@media(min-width:1024px){
+  html[lang=hy] .hero__name{font-size:min(8.6cqi,8.2svh);margin:8px 0 14px}
+  html[lang=hy] .hero__lead{margin-bottom:16px}
+  html[lang=hy] .hero__lead .display{font-size:clamp(20px,min(2.05vw,3.9svh),30px)}
+  html[lang=hy] .hero__lead p{font-size:14.5px;line-height:1.42}
+  html[lang=hy] .way{padding:9px 0}
+}
+
+/* секции */
+.sec{padding:clamp(80px,10vw,150px) 0 0}
+.sec__head{display:grid;gap:14px;margin-bottom:clamp(32px,4vw,56px);max-width:860px}
+
+/* ═══ 01 · знакомство ═══ */
+.intro__p{color:var(--slate);max-width:40em}
+.hello{list-style:none;display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:clamp(40px,5vw,64px)}
+.hello li{display:grid;grid-template-columns:32px 1fr;gap:2px 8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.hello .n{font-size:13px;color:var(--slate);padding-top:2px}
+.hello h3{font-size:17px;font-weight:500}
+.hello p{grid-column:2;font-size:15px;color:var(--slate);line-height:1.45}
+.fmt__tabs{display:grid;border-top:1px solid var(--line)}
+.fmt__tabs button{display:grid;gap:2px;padding:14px 0 14px 16px;border-bottom:1px solid var(--line);border-left:2px solid transparent;transition:border-color .25s,background .25s}
+.fmt__t{font-size:17px;color:var(--ink);line-height:1.3}
+.fmt__s{font-size:13px;color:var(--slate)}
+.fmt__tabs button[aria-selected="true"]{border-left-color:var(--accent)}
+.fmt__tabs button[aria-selected="true"] .fmt__t{color:var(--accent)}
+.fmt__panel{padding-top:28px}
+.fmt__panel[hidden]{display:none}
+.fmt__role p{font-size:22px;line-height:1.35;font-weight:350;margin-top:10px;max-width:30em}
+.fmt__cols{display:grid;gap:24px;margin-top:28px}
+.fmt__cols h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:450;margin-bottom:10px}
+.fmt__side{display:grid;gap:18px;align-content:start}
+.ticks{list-style:none;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.45}
+.ticks li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--ink)}
+.panel__case{border-top:1px solid var(--line);padding-top:14px;font-size:15px;line-height:1.5}
+.panel__case b{font-weight:500}
+.compose{margin:32px calc(var(--pad)*-1) 0;background:var(--block);padding:24px 20px 26px;display:grid;gap:12px;align-content:start}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-size:14px;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.who button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.compose textarea{width:100%;resize:vertical;min-height:112px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:inherit;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.compose textarea:focus{outline:none;border-color:var(--accent)}
+.compose__btns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:599px){.compose__btns{display:grid}}
+@media(min-width:1024px){
+  .hello{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}
+  .hello li{grid-template-columns:1fr;border-top:1px solid var(--line);border-bottom:0;padding:18px 0 4px}
+  .hello .n{margin-bottom:14px}
+  .hello p{grid-column:1}
+  .fmt__tabs{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}
+  .fmt__tabs button{padding:16px 0 18px;border-left:0;border-bottom:0;border-top:2px solid var(--line)}
+  .fmt__tabs button[aria-selected="true"]{border-top-color:var(--accent)}
+  .fmt__tabs button:hover .fmt__t{color:var(--accent)}
+  .fmt__t{font-size:19px}
+  .fmt__panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding-top:40px;align-items:start}
+  .fmt__role p{font-size:clamp(24px,2.2vw,30px)}
+  .fmt__cols{grid-template-columns:1.15fr 1fr;gap:40px}
+  .compose{margin:0;padding:32px;position:sticky;top:96px}
+}
+
+/* ═══ 02 · объекты ═══ */
+.cases{display:grid;gap:56px}
+.case__draw{background:var(--block);aspect-ratio:3/2;display:grid;place-items:center;color:var(--slate);transition:color .4s}
+.case__draw svg{width:88%;height:auto;overflow:visible}
+.case__draw svg .s{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}
+.case__draw svg .d{fill:none;stroke:currentColor;stroke-width:.8;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .8s .9s}
+.case__draw svg text{fill:currentColor;font-family:var(--f);font-size:11px;letter-spacing:.06em;opacity:0;transition:opacity .8s 1.1s}
+.case.is-visible .case__draw svg .s{stroke-dashoffset:0}
+.case.is-visible .case__draw svg .d,.case.is-visible .case__draw svg text{opacity:1}
+.case:hover .case__draw{color:var(--accent)}
+.case__body{padding-top:20px;display:grid;gap:10px}
+.case__nums{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 4px}
+.case__nums div{display:grid}
+.case__nums b{font-size:32px;font-weight:350;line-height:1.1;color:var(--ink)}
+.case__nums span{font-size:13px;color:var(--slate)}
+.case__row{display:grid;gap:4px;font-size:15px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+.case__row i{font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.more{display:grid;gap:28px;margin-top:clamp(56px,6vw,88px);padding-top:28px;border-top:1px solid var(--line)}
+.more p{font-size:clamp(18px,1.7vw,22px);line-height:1.5;font-weight:350}
+.more p span{color:var(--slate)}
+@media(min-width:760px){.cases{grid-template-columns:1fr 1fr;gap:72px 40px}}
+@media(min-width:1024px){.more{grid-template-columns:3fr 9fr}}
+
+/* ═══ 03 · как работаю ═══ */
+.steps{list-style:none;display:grid;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:44px 1fr;gap:4px 8px;padding:20px 0;border-bottom:1px solid var(--line)}
+.step .n{font-size:13px;color:var(--slate);padding-top:3px}
+.step h3{font-size:19px;font-weight:500}
+.step p{grid-column:2;font-size:15.5px;line-height:1.5;color:var(--slate)}
+.bounds{margin-top:clamp(48px,6vw,80px);background:var(--block);padding:28px 20px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1)}
+.bounds .ticks{margin-top:18px}
+@media(min-width:1024px){
+  .steps{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}
+  .step{grid-template-columns:1fr;border-top:1px solid var(--line);border-bottom:0;padding:24px 0 36px}
+  .step .n{font-size:14px;margin-bottom:28px}
+  .step p{grid-column:1}
+  .bounds{margin-left:0;margin-right:0;padding:44px 48px;display:grid;grid-template-columns:4fr 8fr;gap:40px}
+  .bounds .ticks{margin-top:0;grid-template-columns:1fr 1fr;gap:14px 40px}
+}
+
+/* ═══ 04 · обо мне ═══ */
+.about{display:grid;gap:36px}
+.about__pic img{width:100%;aspect-ratio:6/5;object-fit:cover;object-position:50% 20%}
+.about__txt{display:grid;gap:20px;align-content:start}
+.about__txt .txt{max-width:36em}
+.quote{border-left:1px solid var(--ink);padding-left:18px;font-size:19px;line-height:1.45;font-weight:350}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--slate)}
+.facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.facts b{display:block;font-size:24px;font-weight:350;line-height:1.15}
+.facts span{font-size:13px;color:var(--slate)}
+.press{display:grid;gap:6px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+@media(min-width:1024px){.about{grid-template-columns:5fr 7fr;gap:72px}.facts{grid-template-columns:repeat(4,1fr)}}
+
+/* ═══ 05 · контакты ═══ */
+.contact{margin-top:clamp(80px,10vw,150px);background:var(--block);padding:clamp(56px,8vw,110px) 0}
+.contact__grid{display:grid;gap:32px}
+.phone{display:block;font-size:clamp(34px,4.6vw,56px);font-weight:350;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;margin:8px 0 22px}
+.contact__btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:1024px){.contact__grid{grid-template-columns:6fr 6fr;gap:72px;align-items:end}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:28px;padding-bottom:calc(96px + env(safe-area-inset-bottom));font-size:13px;color:var(--slate)}
+@media(min-width:1024px){.foot{padding-bottom:32px}}
+@media(max-width:599px){.contact__btns{display:grid}}
+
+/* нижняя панель на телефоне */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;transform:translateY(160%);transition:transform .5s var(--ease)}
+.dock.is-on{transform:none}
+.dock a{height:50px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+.dock a:first-child{background:var(--accent);color:#fff}
+.dock a:not(:first-child){background:#fff;color:var(--ink);border:1px solid var(--ink)}
+@media(min-width:1024px){.dock{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.5 7.3l-4.3 1.2 1.2-4.1a8.4 8.4 0 1 1 15.6-4.4Z"/><path d="M9.2 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.6.9-.6.3-1.7.4-3.1-.2a8.2 8.2 0 0 1-4-4c-.6-1.4-.5-2.5-.4-3.3Z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4.2 2.9 11.1c-.7.3-.7 1.2 0 1.5l4.3 1.5 1.6 5.2c.2.6.9.8 1.4.4l2.5-2.2 4.6 3.4c.6.4 1.4.1 1.5-.6L21.9 5c.1-.6-.4-1-.9-.8Z"/><path d="m7.2 14.1 10-6.6-7.4 8"/></symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24"><path d="M5.2 3.5h3.1l1.9 4.9-2.4 1.5a11.5 11.5 0 0 0 6.3 6.3l1.5-2.4 4.9 1.9v3.1a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 3.2 5.6a2 2 0 0 1 2-2.1Z"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="wordmark" href="#top">Нана Кулиджанова</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#intro">Знакомство</a>
+      <a href="#objects">Объекты</a>
+      <a href="#process">Как работаю</a>
+      <a href="#about">Обо мне</a>
+      <a class="btn btn--accent btn--sm" href="#contact">Обсудить задачу</a>
+    </nav>
+    <!--@LANG-->
+    <button class="btn btn--line btn--sm hdr__m" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" data-open="Меню" data-close="Закрыть">Меню</button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Разделы" hidden>
+    <a href="#intro">Знакомство</a>
+    <a href="#objects">Объекты</a>
+    <a href="#process">Как работаю</a>
+    <a href="#about">Обо мне</a>
+    <a class="btn btn--accent" href="#contact">Обсудить задачу</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ═══ ПЕРВЫЙ ЭКРАН: кто она и с чем к ней приходят ═══ -->
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <span class="label hero__role" data-reveal>Арт-консультант в гостиничном сегменте</span>
+      <p class="wordmark hero__name" data-reveal>Нана<br>Кулиджанова</p>
+      <div class="hero__lead" data-reveal>
+        <h1 class="display">Закрываю арт-часть отелей, ресторанов и интерьеров под ключ</h1>
+        <p class="txt">От технической концепции и работы с авторами до цветопробы, производства рам и поставки тиража к дате открытия. С 2014 года.</p>
+      </div>
+      <div class="hero__ask" data-reveal>
+        <span class="label">Знакомство</span>
+        <p class="ask__lead">Формат работы зависит от того, с чем вы приходите</p>
+        <div class="ways">
+          <a class="way" href="#intro" data-f="project"><span class="way__t">Есть проект или спецификация</span><span class="way__s">дизайнерам, архбюро, комплектаторам</span><svg class="ico"><use href="#i-ar"/></svg></a>
+          <a class="way" href="#intro" data-f="object"><span class="way__t">Есть объект, арт-части пока нет</span><span class="way__s">отелям, ресторанам, девелоперам</span><svg class="ico"><use href="#i-ar"/></svg></a>
+          <a class="way" href="#intro" data-f="home"><span class="way__t">Это мой дом</span><span class="way__s">частным заказчикам</span><svg class="ico"><use href="#i-ar"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <figure class="hero__pic" data-reveal>
+      <div class="hero__ph"><img src="@@P@@img/nana-portrait.jpg" alt="Нана Кулиджанова" width="900" height="1200" fetchpriority="high"></div>
+      <figcaption class="cap">Арт-консультант · производство и комплектация</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══ 01 · ЗНАКОМСТВО: формат работы зависит от того, с чем приходит человек ═══ -->
+<section class="sec" id="intro">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <span class="label"><b>01</b> / Знакомство</span>
+      <h2 class="display">Начинаем с того, что у вас уже есть</h2>
+      <p class="txt intro__p">Я подключаюсь к проектам по-разному. Где-то реализую готовую спецификацию дизайнера или комплектатора, где-то веду арт-часть объекта целиком, где-то подбираю работы для одного дома. Поэтому знакомство начинается не с прайса, а с вашей задачи.</p>
+    </div>
+
+    <ol class="hello" data-reveal>
+      <li><span class="n">1</span><h3>Пара строк</h3><p>Вы пишете, кто вы, что за объект и что уже есть. Сообщение можно собрать прямо здесь.</p></li>
+      <li><span class="n">2</span><h3>Вопросы по делу</h3><p>Задаю несколько вопросов. Их набор зависит от формата — ниже видно, каких.</p></li>
+      <li><span class="n">3</span><h3>Первый результат</h3><p>Вы получаете смету, концепцию или предложение и срок. Границы называю сразу, до старта.</p></li>
+    </ol>
+
+    <div class="fmt" id="fmt">
+      <div class="fmt__tabs" role="tablist" aria-label="Формат работы">
+        <button type="button" role="tab" data-f="project" aria-selected="true"><span class="fmt__t">Есть проект или спецификация</span><span class="fmt__s">дизайнерам, архбюро, комплектаторам</span></button>
+        <button type="button" role="tab" data-f="object" aria-selected="false"><span class="fmt__t">Есть объект, арт-части пока нет</span><span class="fmt__s">отелям, ресторанам, офисам, девелоперам</span></button>
+        <button type="button" role="tab" data-f="home" aria-selected="false"><span class="fmt__t">Это мой дом</span><span class="fmt__s">частным заказчикам</span></button>
+      </div>
+      <div class="fmt__panel" data-f="project" role="tabpanel">
+        <div class="fmt__main">
+          <div class="fmt__role"><span class="label">Моя роль</span><p>Ваша концепция остаётся вашей. Я превращаю её в точную спецификацию и сдаю партию в срок, с одной точкой ответственности за цвет и сроки.</p></div>
+          <div class="fmt__cols">
+            <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Сколько позиций и в каких форматах</li><li>Профили рам, остекление и крепёж: заданы или подбираю я</li><li>Изображения ваши, нужен подбор или работы под заказ</li><li>Дата поставки и куда отгружать</li><li>Нужны ли маркировка по кодам позиций и схема развески</li></ul></div>
+            <div class="fmt__side">
+              <div><h4>Что прислать</h4><p class="txt">Спецификацию или проект с развёртками стен.</p></div>
+              <div><h4>Первый результат</h4><p class="txt">Смета и сроки по готовой спецификации — бесплатно, за 2–3 рабочих дня.</p></div>
+              <p class="panel__case"><b>Так было:</b> Radisson «Горизонт» — 300+ работ по брендбуку за месяц, в паре с комплектатором. «Квартирный вопрос», НТВ — фасады-паспарту по проекту дизайнера из Португалии.</p>
+            </div>
+          </div>
+        </div>
+        <div class="compose">
+          <span class="label">Первое сообщение</span>
+          <div class="who" role="group" aria-label="Кто вы"><button type="button" data-msg="Здравствуйте, Нана. Я дизайнер интерьера, у меня проект с готовой концепцией. Хочу обсудить стены и получить смету." aria-pressed="true">Дизайнер интерьера</button><button type="button" data-msg="Здравствуйте, Нана. Пишу из архбюро, у нас проект с готовой концепцией. Хочу обсудить стены и получить смету." aria-pressed="false">Архбюро</button><button type="button" data-msg="Здравствуйте, Нана. Я комплектатор, есть спецификация. Хочу получить смету и сроки по позиции «настенное оформление»." aria-pressed="false">Комплектатор</button></div>
+          <textarea rows="4" aria-label="Текст первого сообщения"></textarea>
+          <p class="cap">Можно дописать детали: город, сроки, количество работ.</p>
+          <div class="compose__btns">
+            <a class="btn btn--accent js-wa" href="https://wa.me/79381218645" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+            <button class="btn btn--line js-tg" type="button"><svg class="ico"><use href="#i-tg"/></svg>Скопировать и открыть Telegram</button>
+          </div>
+          <p class="cap js-status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="fmt__panel" data-f="object" role="tabpanel" hidden>
+        <div class="fmt__main">
+          <div class="fmt__role"><span class="label">Моя роль</span><p>Веду арт-часть объекта целиком: от технической концепции до партии, готовой к развеске. Если на объекте есть дизайнер, работаю в связке с ним.</p></div>
+          <div class="fmt__cols">
+            <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Что за объект: зоны, количество номеров или залов</li><li>Есть ли дизайн-концепция интерьера и бренд-стандарт</li><li>Дата открытия</li><li>Условия эксплуатации: влажные зоны, проходимость, свет</li><li>Нужны ли работы под заказ с передачей прав</li></ul></div>
+            <div class="fmt__side">
+              <div><h4>Что прислать</h4><p class="txt">Планировки, концепцию интерьера, если она есть, и дату открытия.</p></div>
+              <div><h4>Первый результат</h4><p class="txt">Техническая арт-концепция: зоны, форматы, бюджет. Отдельный этап, его стоимость зачитывается в заказ.</p></div>
+              <p class="panel__case"><b>Так было:</b> отель «Любоград», Москва — 200+ работ под ключ за месяц. World Class Exclusive — зеркала в рамах длиной более 5 метров.</p>
+            </div>
+          </div>
+        </div>
+        <div class="compose">
+          <span class="label">Первое сообщение</span>
+          <div class="who" role="group" aria-label="Кто вы"><button type="button" data-msg="Здравствуйте, Нана. У нас отель, арт-часть пока не продумана. Хотим обсудить, как вы ведёте её под ключ." aria-pressed="true">Отель</button><button type="button" data-msg="Здравствуйте, Нана. У нас ресторан, арт-часть пока не продумана. Хотим обсудить оформление к открытию." aria-pressed="false">Ресторан или кафе</button><button type="button" data-msg="Здравствуйте, Нана. У нас коммерческий объект, арт-часть пока не продумана. Хотим обсудить, как вы можете её вести." aria-pressed="false">Офис или клуб</button><button type="button" data-msg="Здравствуйте, Нана. Мы девелопер, нужен единый стандарт оформления для лобби и квартир. Хотим обсудить." aria-pressed="false">ЖК и апартаменты</button></div>
+          <textarea rows="4" aria-label="Текст первого сообщения"></textarea>
+          <p class="cap">Можно дописать детали: город, сроки, количество работ.</p>
+          <div class="compose__btns">
+            <a class="btn btn--accent js-wa" href="https://wa.me/79381218645" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+            <button class="btn btn--line js-tg" type="button"><svg class="ico"><use href="#i-tg"/></svg>Скопировать и открыть Telegram</button>
+          </div>
+          <p class="cap js-status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="fmt__panel" data-f="home" role="tabpanel" hidden>
+        <div class="fmt__main">
+          <div class="fmt__role"><span class="label">Моя роль</span><p>Подбираю работы под архитектуру, свет и пропорции дома. Работаю напрямую или вместе с вашим дизайнером.</p></div>
+          <div class="fmt__cols">
+            <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Какие стены и комнаты, их размеры</li><li>Свет: окна, направленные светильники</li><li>Что стоит у стен: мебель, высота</li><li>Есть ли проект интерьера или дизайнер</li><li>Нужна живопись и графика авторов или работа под заказ</li></ul></div>
+            <div class="fmt__side">
+              <div><h4>Что прислать</h4><p class="txt">Фото и размеры стен, проект интерьера, если он есть.</p></div>
+              <div><h4>Первый результат</h4><p class="txt">Предложение по работам, формату и рамам под ваши стены. Подбор — отдельный этап, его стоимость зачитывается в заказ.</p></div>
+              <p class="panel__case"><b>Опыт:</b> больше 100 частных интерьеров с 2014 года.</p>
+            </div>
+          </div>
+        </div>
+        <div class="compose">
+          <span class="label">Первое сообщение</span>
+          <div class="who" role="group" aria-label="Кто вы"><button type="button" data-msg="Здравствуйте, Нана. Хочу подобрать работы для дома." aria-pressed="true">Напрямую</button><button type="button" data-msg="Здравствуйте, Нана. Хочу подобрать работы для дома, у меня есть дизайнер интерьера." aria-pressed="false">Вместе с дизайнером</button></div>
+          <textarea rows="4" aria-label="Текст первого сообщения"></textarea>
+          <p class="cap">Можно дописать детали: город, сроки, количество работ.</p>
+          <div class="compose__btns">
+            <a class="btn btn--accent js-wa" href="https://wa.me/79381218645" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+            <button class="btn btn--line js-tg" type="button"><svg class="ico"><use href="#i-tg"/></svg>Скопировать и открыть Telegram</button>
+          </div>
+          <p class="cap js-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 · ОБЪЕКТЫ: кейсы с цифрами. Схемы развески — до появления фото объектов ═══ -->
+<section class="sec" id="objects">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <span class="label"><b>02</b> / Объекты</span>
+      <h2 class="display">Сданные объекты: объём, сроки и что было сделано</h2>
+    </div>
+
+    <div class="cases">
+      <article class="case" data-reveal>
+        <div class="case__draw" aria-hidden="true">
+          <svg viewBox="0 0 600 400">
+            <line class="s" pathLength="1" x1="20" y1="350" x2="580" y2="350"/>
+            <rect class="s" pathLength="1" x="175" y="262" width="250" height="56"/>
+            <rect class="s" pathLength="1" x="160" y="318" width="280" height="32"/>
+            <rect class="s" pathLength="1" x="108" y="300" width="40" height="50"/>
+            <rect class="s" pathLength="1" x="452" y="300" width="40" height="50"/>
+            <rect class="s" pathLength="1" x="258" y="98" width="84" height="118"/>
+            <rect class="s" pathLength="1" x="268" y="108" width="64" height="98"/>
+            <path class="d" d="M258 82v-8M342 82v-8M258 78h84M358 98h8M358 216h8M362 98v118"/>
+            <text x="300" y="70" text-anchor="middle">500</text>
+            <text x="372" y="161">700</text>
+            <text x="20" y="378">Типовой номер · тираж 200+ работ</text>
+          </svg>
+        </div>
+        <div class="case__body">
+          <span class="label">Отель 4* · Москва</span>
+          <h3 class="h2">Отель «Любоград»</h3>
+          <div class="case__nums"><div><b>200+</b><span>работ под ключ</span></div><div><b>1 мес.</b><span>от старта до партии</span></div><div><b>50×70</b><span>см, формат серии</span></div></div>
+          <p class="case__row"><i>Задача</i>Номерной фонд к сроку, один оттенок во всех номерах.</p>
+          <p class="case__row"><i>Что сделала</i>Подбор изображений, кадрирование и доводка качества, печать, фигурные паспарту, рамы, упаковка.</p>
+        </div>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__draw" aria-hidden="true">
+          <svg viewBox="0 0 600 400">
+            <line class="s" pathLength="1" x1="20" y1="350" x2="580" y2="350"/>
+            <rect class="s" pathLength="1" x="140" y="282" width="320" height="12"/>
+            <line class="s" pathLength="1" x1="156" y1="294" x2="156" y2="350"/>
+            <line class="s" pathLength="1" x1="444" y1="294" x2="444" y2="350"/>
+            <rect class="s" pathLength="1" x="150" y="132" width="150" height="110"/>
+            <rect class="s" pathLength="1" x="160" y="142" width="130" height="90"/>
+            <rect class="s" pathLength="1" x="330" y="146" width="113" height="83"/>
+            <rect class="s" pathLength="1" x="339" y="155" width="95" height="65"/>
+            <path class="d" d="M150 116v-8M300 116v-8M150 112h150M330 130v-8M443 130v-8M330 126h113"/>
+            <text x="225" y="102" text-anchor="middle">600 × 440</text>
+            <text x="386" y="116" text-anchor="middle">450 × 330</text>
+            <text x="20" y="378">Две основные позиции спецификации · по брендбуку</text>
+          </svg>
+        </div>
+        <div class="case__body">
+          <span class="label">Отель 4* · Ростов-на-Дону</span>
+          <h3 class="h2">Radisson «Горизонт»</h3>
+          <div class="case__nums"><div><b>300+</b><span>работ по брендбуку</span></div><div><b>1 мес.</b><span>на весь объём</span></div></div>
+          <p class="case__row"><i>Задача</i>Арт по брендбуку отеля и архитектурным чертежам, в паре с комплектатором «Интерстройкомплект», Санкт-Петербург.</p>
+          <p class="case__row"><i>Что сделала</i>ТЗ, смета, печать предоставленных изображений, сборка рам под ключ.</p>
+        </div>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__draw" aria-hidden="true">
+          <svg viewBox="0 0 600 400">
+            <line class="s" pathLength="1" x1="20" y1="350" x2="580" y2="350"/>
+            <rect class="s" pathLength="1" x="40" y="88" width="520" height="196"/>
+            <rect class="s" pathLength="1" x="50" y="98" width="500" height="176"/>
+            <line class="s" pathLength="1" x1="216" y1="98" x2="216" y2="274"/>
+            <line class="s" pathLength="1" x1="383" y1="98" x2="383" y2="274"/>
+            <path class="d" d="M90 150l40-40M100 170l60-60M260 150l40-40M270 170l60-60M430 150l40-40M440 170l60-60"/>
+            <path class="d" d="M40 302v8M560 302v8M40 306h520"/>
+            <text x="300" y="326" text-anchor="middle">5 000+</text>
+            <text x="20" y="378">Зеркало в раме · швы декорированы</text>
+          </svg>
+        </div>
+        <div class="case__body">
+          <span class="label">Фитнес-клуб · Ростов-на-Дону</span>
+          <h3 class="h2">World Class Exclusive</h3>
+          <div class="case__nums"><div><b>5+ м</b><span>длина зеркал в рамах</span></div></div>
+          <p class="case__row"><i>Задача</i>Зеркала в рамах на всю длину залов.</p>
+          <p class="case__row"><i>Что сделала</i>Подбор профиля рам, работа в команде с зеркальщиками, декорирование швов.</p>
+        </div>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__draw" aria-hidden="true">
+          <svg viewBox="0 0 600 400">
+            <line class="s" pathLength="1" x1="20" y1="350" x2="580" y2="350"/>
+            <rect class="s" pathLength="1" x="190" y="276" width="220" height="12"/>
+            <line class="s" pathLength="1" x1="204" y1="288" x2="204" y2="350"/>
+            <line class="s" pathLength="1" x1="396" y1="288" x2="396" y2="350"/>
+            <rect class="s" pathLength="1" x="250" y="112" width="100" height="130"/>
+            <rect class="s" pathLength="1" x="259" y="121" width="82" height="112"/>
+            <rect class="s" pathLength="1" x="166" y="142" width="70" height="90"/>
+            <rect class="s" pathLength="1" x="173" y="149" width="56" height="76"/>
+            <rect class="s" pathLength="1" x="364" y="142" width="70" height="90"/>
+            <rect class="s" pathLength="1" x="371" y="149" width="56" height="76"/>
+            <path class="d" d="M236 254v8M250 254v8M236 258h14M350 254v8M364 254v8M350 258h14"/>
+            <text x="243" y="276" text-anchor="middle">шаг</text>
+            <text x="357" y="276" text-anchor="middle">шаг</text>
+            <text x="20" y="378">Единая композиция для всех квартир сети</text>
+          </svg>
+        </div>
+        <div class="case__body">
+          <span class="label">Апартаменты · Ростов-на-Дону</span>
+          <h3 class="h2">Сеть апартаментов для фотосессий</h3>
+          <div class="case__nums"><div><b>Сеть</b><span>квартир под сдачу, один стандарт</span></div></div>
+          <p class="case__row"><i>Задача</i>Единое оформление всех квартир сети.</p>
+          <p class="case__row"><i>Что сделала</i>Подбор фото, доводка качества исходников, печать, паспарту, рамы.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="more" data-reveal>
+      <span class="label">Клиенты</span>
+      <p>Radisson «Горизонт» <span>/</span> Courtyard by Marriott <span>/</span> отель «Любоград» <span>/</span> World Class Exclusive <span>/</span> ЮСИ, с 2016 года <span>/</span> Донская академия тенниса <span>/</span> ТЦ «Большой» <span>/</span> кофейни Sample <span>/</span> ресторан Romeos <span>/</span> больше 100 частных интерьеров</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 · КАК РАБОТАЮ + ГРАНИЦЫ ДО ЗАКАЗА ═══ -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <span class="label"><b>03</b> / Как работаю</span>
+      <h2 class="display">Одна точка ответственности: от спецификации до партии, готовой к развеске</h2>
+    </div>
+    <ol class="steps">
+      <li class="step" data-reveal><span class="n">01</span><h3>Вы присылаете задачу</h3><p>Планировку, дизайн-концепцию или спецификацию.</p></li>
+      <li class="step" data-reveal><span class="n">02</span><h3>Смета и сроки</h3><p>По готовой спецификации считаю бесплатно, за 2–3 рабочих дня.</p></li>
+      <li class="step" data-reveal><span class="n">03</span><h3>Техническая концепция</h3><p>Раскладка по зонам, мудборды, форматы и бюджет. Отдельный этап, стоимость зачитывается в заказ.</p></li>
+      <li class="step" data-reveal><span class="n">04</span><h3>Авторы и цветопроба</h3><p>Работы под заказ, макеты, цветопробы. Срок считается от их письменного утверждения.</p></li>
+      <li class="step" data-reveal><span class="n">05</span><h3>Производство</h3><p>Печать по ТЗ с приёмкой тиража, рамы, паспарту, остекление, маркировка по спецификации.</p></li>
+      <li class="step" data-reveal><span class="n">06</span><h3>Поставка</h3><p>Обрешётка и схема развески: бригада заказчика вешает работы без ошибок.</p></li>
+    </ol>
+
+    <div class="bounds" data-reveal>
+      <div style="display:grid;gap:12px;align-content:start">
+        <span class="label">Границы до заказа</span>
+        <p class="txt-s">Говорю о них на старте, чтобы не было сюрпризов в процессе.</p>
+      </div>
+      <ul class="ticks">
+        <li>Не вешаю сама: даю схему развески и маркирую каждую работу. Надзор за развеской — по запросу, отдельно</li>
+        <li>Не запускаю производство без предоплаты: тираж под объект нельзя перепродать</li>
+        <li>Не продаю готовые картины со стены: каждая работа делается под объект</li>
+        <li>Подбор сюжетов и концепция — платный этап с зачётом в заказ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 · ОБО МНЕ ═══ -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <figure class="about__pic" data-reveal><img src="@@P@@img/nana-about.jpg" alt="Нана Кулиджанова" width="564" height="470"></figure>
+    <div class="about__txt" data-reveal>
+      <span class="label"><b>04</b> / Обо мне</span>
+      <h2 class="display">Дизайнер создаёт видение. Я отвечаю за то, чтобы оно приехало на объект в срок и в одном цвете.</h2>
+      <p class="txt">С 2014 года веду арт-часть отелей, ресторанов и интерьеров. До этого и параллельно, с 2012 по 2019 год, организовывала выставки современного искусства в Ростове-на-Дону.</p>
+      <p class="txt">Со мной работают художники, иллюстраторы и фотографы. Рамы, паспарту и остекление делаем в собственном цехе, печать — у профильных подрядчиков по моему ТЗ и с моей приёмкой. Проект ведёт один человек, и заказчику не нужно собирать информацию по частям.</p>
+      <blockquote class="quote">Акрил на большом формате идёт волной — я его туда не поставлю.<cite>О границах, которые называю до старта</cite></blockquote>
+      <ul class="facts">
+        <li><b>2014</b><span>работаю с отелями и интерьерами</span></li>
+        <li><b>20–200+</b><span>работ в одной партии</span></li>
+        <li><b>Свой цех</b><span>рамы, паспарту, остекление</span></li>
+        <li><b>Команда</b><span>художники, иллюстраторы, фотографы</span></li>
+      </ul>
+      <div class="press">
+        <span class="label">Публикации</span>
+        <p>НТВ, «Квартирный вопрос», 2025</p>
+        <p>Журнал Hi home, март 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 · КОНТАКТЫ: телефон и WhatsApp ═══ -->
+<section class="contact" id="contact">
+  <div class="wrap contact__grid">
+    <div data-reveal style="display:grid;gap:14px">
+      <span class="label"><b>05</b> / Контакты</span>
+      <h2 class="display">Расскажите о задаче</h2>
+      <p class="txt">Пришлите планировку, концепцию или спецификацию. Смету и сроки по готовой спецификации рассчитаю бесплатно за 2–3 рабочих дня.</p>
+    </div>
+    <div data-reveal>
+      <span class="label">Телефон, WhatsApp и Telegram</span>
+      <a class="phone" href="tel:+79381218645">+7 938 121-86-45</a>
+      <div class="contact__btns">
+        <a class="btn btn--accent" data-wa="Здравствуйте, Нана. Хочу обсудить задачу." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn btn--line" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram @nanakulidzhanova</a>
+        <a class="btn btn--line" href="tel:+79381218645"><svg class="ico"><use href="#i-ph"/></svg>Позвонить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <span>Нана Кулиджанова — арт-консультант в гостиничном сегменте, производство и комплектация</span>
+  <span>© 2026</span>
+</footer>
+</main>
+
+<a class="totop" id="totop" href="#top" aria-label="Наверх"><svg class="ico"><use href="#i-ar"/></svg></a>
+
+<nav class="dock" id="dock" aria-label="Связаться">
+  <a data-wa="Здравствуйте, Нана. Хочу обсудить задачу." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a>
+  <a href="tel:+79381218645"><svg class="ico"><use href="#i-ph"/></svg>Позвонить</a>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const PHONE = '79381218645';
+
+  /* обновление страницы возвращает наверх (адрес без якоря); прямая ссылка с якорем работает как раньше */
+  try {
+    history.scrollRestoration = 'manual';
+    const nv = performance.getEntriesByType('navigation')[0];
+    if (nv && nv.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (!location.hash) scrollTo(0, 0);
+  } catch (e) {}
+
+  /* ссылки WhatsApp с готовым первым сообщением под задачу посетителя */
+  $$('[data-wa]').forEach(a => a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(a.dataset.wa));
+
+  /*@NBSP_START*/
+  /* неразрывные пробелы после коротких слов */
+  const SHORT = /(^|[\s«(])(в|во|и|с|со|к|ко|о|об|у|а|на|по|до|от|за|из|не|ни|для|без|под|при|про|как|что)\s/gi;
+  $$('h1,h2,h3,h4,p,li,span,button,a,blockquote').forEach(el => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      let t = n.nodeValue;
+      for (let i = 0; i < 2; i++) t = t.replace(SHORT, '$1$2 ');
+      n.nodeValue = t.replace(/(\d\+?)\s(?=работ|рабочих|мес|см|метров|года|частных)/g, '$1 ');
+    }
+  });
+
+  /*@NBSP_END*/
+
+  /* шапка */
+  const hdr = $('.hdr');
+  const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  /* имя в шапке появляется, когда крупное имя на первом экране ушло вверх */
+  const heroName = $('.hero__name');
+  if (heroName) {
+    new IntersectionObserver(([e]) => {
+      hdr.classList.toggle('show-name', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(heroName);
+  } else hdr.classList.add('show-name');
+
+  /* меню разделов на телефоне */
+  const mBtn = $('#menuBtn'), mNav = $('#mnav');
+  const setMenu = open => { mNav.hidden = !open; mBtn.setAttribute('aria-expanded', open); mBtn.textContent = open ? mBtn.dataset.close : mBtn.dataset.open; };
+  mBtn.addEventListener('click', () => setMenu(mNav.hidden));
+  $$('a', mNav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1024) setMenu(false); });
+
+  /* выбор языка запоминается */
+  $$('.lang a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} }));
+
+  /* появление */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  $$('[data-reveal]').forEach(el => io.observe(el));
+
+  /* знакомство: формат работы и первое сообщение */
+  const tabs = $$('.fmt__tabs button'), panels = $$('.fmt__panel');
+  function setFmt(f, scroll) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.f === f));
+    panels.forEach(p => p.hidden = p.dataset.f !== f);
+    if (scroll) {
+      const y = $('#fmt').getBoundingClientRect().top + scrollY - (innerWidth >= 1024 ? 96 : 72);
+      scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+  tabs.forEach(t => t.addEventListener('click', () => setFmt(t.dataset.f, false)));
+  $$('.way').forEach(w => w.addEventListener('click', e => { e.preventDefault(); setFmt(w.dataset.f, true); history.replaceState(null, '', '#intro-' + w.dataset.f); }));
+  const hf = location.hash.replace('#intro-', '');
+  if (tabs.some(t => t.dataset.f === hf)) setFmt(hf, false);
+
+  panels.forEach(p => {
+    const ta = $('textarea', p), wa = $('.js-wa', p), tg = $('.js-tg', p), st = $('.js-status', p);
+    const who = $$('.who button', p);
+    const sync = () => wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(ta.value.trim());
+    const pick = b => { who.forEach(x => x.setAttribute('aria-pressed', x === b)); ta.value = b.dataset.msg; sync(); };
+    who.forEach(b => b.addEventListener('click', () => pick(b)));
+    ta.addEventListener('input', sync);
+    wa.addEventListener('click', sync);
+    tg.addEventListener('click', () => {
+      const text = ta.value.trim();
+      const done = () => st.textContent = 'Текст скопирован. Вставьте его в чат с Наной.';
+      const fallback = () => {
+        ta.focus(); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        st.textContent = ok ? 'Текст скопирован. Вставьте его в чат с Наной.' : 'Выделите текст выше, скопируйте его и вставьте в чат с Наной.';
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+      window.open('https://t.me/nanakulidzhanova', '_blank', 'noopener');
+    });
+    pick(who[0]);
+  });
+
+  /* нижняя панель на телефоне: после первого экрана и до контактов */
+  const dock = $('#dock'); let heroOut = false, contactIn = false; const composeIn = new Set();
+  const totop = $('#totop');
+  const upd = () => {
+    dock.classList.toggle('is-on', heroOut && !contactIn && composeIn.size === 0);
+    totop.classList.toggle('is-on', heroOut && composeIn.size === 0);
+  };
+  const cio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? composeIn.add(e.target) : composeIn.delete(e.target)); upd(); });
+  $$('.compose').forEach(el => cio.observe(el));
+  new IntersectionObserver(es => { heroOut = !es[0].isIntersecting; upd(); }, { rootMargin: '-40% 0px 0px 0px' }).observe($('.hero'));
+  new IntersectionObserver(es => { contactIn = es[0].isIntersecting; upd(); }).observe($('#contact'));
+})();
+</script>
+</body>
+</html>
