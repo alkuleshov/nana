@@ -75,16 +75,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .hero__role{order:1}
 .hero__name{order:2;font-size:calc((100vw - 2 * var(--pad)) * .104);line-height:.98;margin:10px 0 18px}
 .hero__pic{order:3;margin:0 0 20px}
-.hero__pic img{width:100%;aspect-ratio:4/3;max-height:38svh;object-fit:cover;object-position:50% 18%}
+.hero__pic img{width:100%;aspect-ratio:4/3;max-height:34svh;object-fit:cover;object-position:50% 18%}
 .hero__ask{order:4}
 .hero__lead{order:5;margin-top:26px}
 .hero__lead .display{font-size:24px}
 .hero__lead p{margin-top:10px}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.chip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);font-size:14px;line-height:1.25;color:var(--ink);transition:border-color .25s,background .25s}
-.chip .ico{width:15px;height:15px;color:var(--slate);transition:transform .3s var(--ease),color .25s}
-.chip:hover{border-color:var(--accent)}
-.chip:hover .ico{color:var(--accent);transform:translateX(3px)}
+.ask__lead{font-size:15px;color:var(--slate);margin-top:6px}
+.ways{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+.way{display:grid;grid-template-columns:1fr 16px;align-items:center;column-gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.way__t{font-size:15.5px;color:var(--ink);line-height:1.3;transition:color .25s}
+.way__s{grid-row:2;font-size:12.5px;color:var(--slate);line-height:1.35}
+.way .ico{grid-row:1/span 2;grid-column:2;width:15px;height:15px;color:var(--slate);transition:transform .3s var(--ease),color .25s}
+.way:hover .way__t,.way:hover .ico{color:var(--accent)}
+.way:hover .ico{transform:translateX(3px)}
 @media(min-width:1024px){
   .hero{height:100vh;height:100svh;min-height:640px;padding:92px 0 24px}
   .hero__in{height:100%}
@@ -92,11 +95,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .hero__text{display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
   .hero__name{font-size:min(10.6cqi,10svh)}
   .hero__role,.hero__name,.hero__lead,.hero__ask{order:0}
-  .hero__name{margin:14px 0 26px}
-  .hero__lead{margin:0 0 30px}
+  .hero__name{margin:12px 0 20px}
+  .hero__lead{margin:0 0 24px}
   .hero__lead .display{font-size:clamp(26px,min(2.6vw,5.2svh),40px)}
   .hero__lead p{max-width:34em;color:var(--slate)}
-  .chips{grid-template-columns:repeat(3,1fr)}
+  .way{grid-template-columns:auto 1fr 16px;column-gap:16px;padding:12px 0}
+  .way__s{grid-row:1;grid-column:2;text-align:right}
+  .way .ico{grid-row:1;grid-column:3}
   .hero__pic{order:0;margin:0;display:flex;flex-direction:column;min-height:0}
   .hero__ph{position:relative;flex:1;min-height:0}
   .hero__pic img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-position:50% 30%}
@@ -108,34 +113,52 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .sec{padding:clamp(80px,10vw,150px) 0 0}
 .sec__head{display:grid;gap:14px;margin-bottom:clamp(32px,4vw,56px);max-width:860px}
 
-/* ═══ 01 · задачи посетителя ═══ */
-.paths{border-top:1px solid var(--line)}
-.path__btn{display:grid;grid-template-columns:36px 1fr 18px;align-items:center;gap:10px;width:100%;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink);transition:color .25s}
-.path__btn .n{font-size:12px;color:var(--slate);letter-spacing:.08em}
-.path__btn .ico{color:var(--slate);transition:transform .35s var(--ease)}
-.path.is-open .path__btn .ico{transform:rotate(90deg);color:var(--accent)}
-.path.is-open .path__btn{color:var(--accent)}
-.path__panel{display:none;background:var(--block);padding:24px 20px 28px;margin:0 calc(var(--pad)*-1)}
-.path.is-open .path__panel{display:block}
-.req{font-size:22px;line-height:1.3;font-weight:350;color:var(--ink)}
-.req::before{content:"Запрос";display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin-bottom:10px;font-weight:450}
-.panel__grid{display:grid;gap:24px;margin-top:26px}
-.panel__grid h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:450;margin-bottom:10px}
+/* ═══ 01 · знакомство ═══ */
+.intro__p{color:var(--slate);max-width:40em}
+.hello{list-style:none;display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:clamp(40px,5vw,64px)}
+.hello li{display:grid;grid-template-columns:32px 1fr;gap:2px 8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.hello .n{font-size:13px;color:var(--slate);padding-top:2px}
+.hello h3{font-size:17px;font-weight:500}
+.hello p{grid-column:2;font-size:15px;color:var(--slate);line-height:1.45}
+.fmt__tabs{display:grid;border-top:1px solid var(--line)}
+.fmt__tabs button{display:grid;gap:2px;padding:14px 0 14px 16px;border-bottom:1px solid var(--line);border-left:2px solid transparent;transition:border-color .25s,background .25s}
+.fmt__t{font-size:17px;color:var(--ink);line-height:1.3}
+.fmt__s{font-size:13px;color:var(--slate)}
+.fmt__tabs button[aria-selected="true"]{border-left-color:var(--accent)}
+.fmt__tabs button[aria-selected="true"] .fmt__t{color:var(--accent)}
+.fmt__panel{padding-top:28px}
+.fmt__panel[hidden]{display:none}
+.fmt__role p{font-size:22px;line-height:1.35;font-weight:350;margin-top:10px;max-width:30em}
+.fmt__cols{display:grid;gap:24px;margin-top:28px}
+.fmt__cols h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:450;margin-bottom:10px}
+.fmt__side{display:grid;gap:18px;align-content:start}
 .ticks{list-style:none;display:grid;gap:8px}
 .ticks li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.45}
 .ticks li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--ink)}
-.panel__case{border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.panel__case{border-top:1px solid var(--line);padding-top:14px;font-size:15px;line-height:1.5}
 .panel__case b{font-weight:500}
-.panel__cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.compose{margin:32px calc(var(--pad)*-1) 0;background:var(--block);padding:24px 20px 26px;display:grid;gap:12px;align-content:start}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-size:14px;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.who button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.compose textarea{width:100%;resize:vertical;min-height:112px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:inherit;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.compose textarea:focus{outline:none;border-color:var(--accent)}
+.compose__btns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:599px){.compose__btns{display:grid}}
 @media(min-width:1024px){
-  .paths{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:0;border-top:0}
-  .path{display:contents}
-  .path__btn{grid-column:1;padding:20px 24px 20px 0;border-bottom:1px solid var(--line);font-size:18px}
-  .path:first-child .path__btn{border-top:1px solid var(--line)}
-  .path__panel{grid-column:2;grid-row:1/span 7;margin:0;padding:44px 48px}
-  .path__btn:hover{color:var(--accent)}
-  .req{font-size:clamp(26px,2.4vw,34px)}
-  .panel__grid{grid-template-columns:1.25fr 1fr;gap:40px;margin-top:36px}
+  .hello{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}
+  .hello li{grid-template-columns:1fr;border-top:1px solid var(--line);border-bottom:0;padding:18px 0 4px}
+  .hello .n{margin-bottom:14px}
+  .hello p{grid-column:1}
+  .fmt__tabs{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}
+  .fmt__tabs button{padding:16px 0 18px;border-left:0;border-bottom:0;border-top:2px solid var(--line)}
+  .fmt__tabs button[aria-selected="true"]{border-top-color:var(--accent)}
+  .fmt__tabs button:hover .fmt__t{color:var(--accent)}
+  .fmt__t{font-size:19px}
+  .fmt__panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding-top:40px;align-items:start}
+  .fmt__role p{font-size:clamp(24px,2.2vw,30px)}
+  .fmt__cols{grid-template-columns:1.15fr 1fr;gap:40px}
+  .compose{margin:0;padding:32px;position:sticky;top:96px}
 }
 
 /* ═══ 02 · объекты ═══ */
@@ -229,7 +252,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   <div class="wrap hdr__in">
     <a class="wordmark" href="#top">Нана Кулиджанова</a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#tasks">Задачи</a>
+      <a href="#intro">Знакомство</a>
       <a href="#objects">Объекты</a>
       <a href="#process">Как работаю</a>
       <a href="#about">Обо мне</a>
@@ -252,14 +275,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
         <p class="txt">От технической концепции и работы с авторами до цветопробы, производства рам и поставки тиража к дате открытия. С 2014 года.</p>
       </div>
       <div class="hero__ask" data-reveal>
-        <span class="label">С какой задачей вы пришли</span>
-        <div class="chips">
-          <a class="chip" href="#task-designer" data-path="designer">Я дизайнер интерьера<svg class="ico"><use href="#i-ar"/></svg></a>
-          <a class="chip" href="#task-procurement" data-path="procurement">Я комплектатор<svg class="ico"><use href="#i-ar"/></svg></a>
-          <a class="chip" href="#task-hotel" data-path="hotel">У меня отель<svg class="ico"><use href="#i-ar"/></svg></a>
-          <a class="chip" href="#task-commercial" data-path="commercial">Ресторан, офис, клуб<svg class="ico"><use href="#i-ar"/></svg></a>
-          <a class="chip" href="#task-developer" data-path="developer">Я девелопер<svg class="ico"><use href="#i-ar"/></svg></a>
-          <a class="chip" href="#task-private" data-path="private">Частный дом<svg class="ico"><use href="#i-ar"/></svg></a>
+        <span class="label">Знакомство</span>
+        <p class="ask__lead">Формат работы зависит от того, с чем вы приходите</p>
+        <div class="ways">
+          <a class="way" href="#intro" data-f="project"><span class="way__t">Есть проект или спецификация</span><span class="way__s">дизайнерам, архбюро, комплектаторам</span><svg class="ico"><use href="#i-ar"/></svg></a>
+          <a class="way" href="#intro" data-f="object"><span class="way__t">Есть объект, арт-части пока нет</span><span class="way__s">отелям, ресторанам, девелоперам</span><svg class="ico"><use href="#i-ar"/></svg></a>
+          <a class="way" href="#intro" data-f="home"><span class="way__t">Это мой дом</span><span class="way__s">частным заказчикам</span><svg class="ico"><use href="#i-ar"/></svg></a>
         </div>
       </div>
     </div>
@@ -270,156 +291,97 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   </div>
 </section>
 
-<!-- ═══ 01 · ЗАДАЧИ: сайт отвечает на запрос посетителя ═══ -->
-<section class="sec" id="tasks">
+<!-- ═══ 01 · ЗНАКОМСТВО: формат работы зависит от того, с чем приходит человек ═══ -->
+<section class="sec" id="intro">
   <div class="wrap">
     <div class="sec__head" data-reveal>
-      <span class="label"><b>01</b> / Задачи</span>
-      <h2 class="display">Выберите, кто вы. Я покажу, что беру на себя и что прислать для расчёта.</h2>
+      <span class="label"><b>01</b> / Знакомство</span>
+      <h2 class="display">Начинаем с того, что у вас уже есть</h2>
+      <p class="txt intro__p">Я подключаюсь к проектам по-разному. Где-то реализую готовую спецификацию дизайнера или комплектатора, где-то веду арт-часть объекта целиком, где-то подбираю работы для одного дома. Поэтому знакомство начинается не с прайса, а с вашей задачи.</p>
     </div>
 
-    <div class="paths" id="paths">
-      <div class="path" id="task-designer" data-path="designer">
-        <button class="path__btn" type="button" aria-expanded="false"><span class="n">01</span><span>Дизайнер интерьера или архбюро</span><svg class="ico"><use href="#i-ar"/></svg></button>
-        <div class="path__panel">
-          <p class="req">Закрыть стены в проекте так, как задумано, и уложиться в смету</p>
-          <div class="panel__grid">
-            <div>
-              <h4>Беру на себя</h4>
-              <ul class="ticks">
-                <li>Подбор сюжетов под концепцию и кадрирование под пропорции стен</li>
-                <li>Работы под заказ: художники, иллюстраторы и фотографы моей команды</li>
-                <li>Цветопроба и контроль печати</li>
-                <li>Рамы, паспарту, стекло или акрил на собственном производстве</li>
-                <li>Упаковка, маркировка и схема развески для бригады</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:18px;align-content:start">
-              <div><h4>Что прислать</h4><p class="txt">Концепцию, планировки и развёртки стен.</p></div>
-              <div><h4>Что вы получаете</h4><p class="txt">Концепция остаётся вашей. Стены приезжают в смете и в срок.</p></div>
-              <p class="panel__case"><b>Пример:</b> «Квартирный вопрос», НТВ, 2025 — фасады-паспарту по проекту дизайнера интерьеров из Португалии.</p>
+    <ol class="hello" data-reveal>
+      <li><span class="n">1</span><h3>Пара строк</h3><p>Вы пишете, кто вы, что за объект и что уже есть. Сообщение можно собрать прямо здесь.</p></li>
+      <li><span class="n">2</span><h3>Вопросы по делу</h3><p>Задаю несколько вопросов. Их набор зависит от формата — ниже видно, каких.</p></li>
+      <li><span class="n">3</span><h3>Первый результат</h3><p>Вы получаете смету, концепцию или предложение и срок. Границы называю сразу, до старта.</p></li>
+    </ol>
+
+    <div class="fmt" id="fmt">
+      <div class="fmt__tabs" role="tablist" aria-label="Формат работы">
+        <button type="button" role="tab" data-f="project" aria-selected="true"><span class="fmt__t">Есть проект или спецификация</span><span class="fmt__s">дизайнерам, архбюро, комплектаторам</span></button>
+        <button type="button" role="tab" data-f="object" aria-selected="false"><span class="fmt__t">Есть объект, арт-части пока нет</span><span class="fmt__s">отелям, ресторанам, офисам, девелоперам</span></button>
+        <button type="button" role="tab" data-f="home" aria-selected="false"><span class="fmt__t">Это мой дом</span><span class="fmt__s">частным заказчикам</span></button>
+      </div>
+      <div class="fmt__panel" data-f="project" role="tabpanel">
+        <div class="fmt__main">
+          <div class="fmt__role"><span class="label">Моя роль</span><p>Ваша концепция остаётся вашей. Я превращаю её в точную спецификацию и сдаю партию в срок, с одной точкой ответственности за цвет и сроки.</p></div>
+          <div class="fmt__cols">
+            <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Сколько позиций и в каких форматах</li><li>Профили рам, остекление и крепёж: заданы или подбираю я</li><li>Изображения ваши, нужен подбор или работы под заказ</li><li>Дата поставки и куда отгружать</li><li>Нужны ли маркировка по кодам позиций и схема развески</li></ul></div>
+            <div class="fmt__side">
+              <div><h4>Что прислать</h4><p class="txt">Спецификацию или проект с развёртками стен.</p></div>
+              <div><h4>Первый результат</h4><p class="txt">Смета и сроки по готовой спецификации — бесплатно, за 2–3 рабочих дня.</p></div>
+              <p class="panel__case"><b>Так было:</b> Radisson «Горизонт» — 300+ работ по брендбуку за месяц, в паре с комплектатором. «Квартирный вопрос», НТВ — фасады-паспарту по проекту дизайнера из Португалии.</p>
             </div>
           </div>
-          <div class="panel__cta"><a class="btn btn--accent" data-wa="Здравствуйте, Нана. Я дизайнер интерьера, хочу обсудить стены в проекте." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Обсудить проект в WhatsApp</a><a class="btn btn--line" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a></div>
+        </div>
+        <div class="compose">
+          <span class="label">Первое сообщение</span>
+          <div class="who" role="group" aria-label="Кто вы"><button type="button" data-msg="Здравствуйте, Нана. Я дизайнер интерьера, у меня проект с готовой концепцией. Хочу обсудить стены и получить смету." aria-pressed="true">Дизайнер интерьера</button><button type="button" data-msg="Здравствуйте, Нана. Пишу из архбюро, у нас проект с готовой концепцией. Хочу обсудить стены и получить смету." aria-pressed="false">Архбюро</button><button type="button" data-msg="Здравствуйте, Нана. Я комплектатор, есть спецификация. Хочу получить смету и сроки по позиции «настенное оформление»." aria-pressed="false">Комплектатор</button></div>
+          <textarea rows="4" aria-label="Текст первого сообщения"></textarea>
+          <p class="cap">Можно дописать детали: город, сроки, количество работ.</p>
+          <div class="compose__btns">
+            <a class="btn btn--accent js-wa" href="https://wa.me/79381218645" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+            <button class="btn btn--line js-tg" type="button"><svg class="ico"><use href="#i-tg"/></svg>Скопировать для Telegram</button>
+          </div>
+          <p class="cap js-status" aria-live="polite"></p>
         </div>
       </div>
-
-      <div class="path" id="task-procurement" data-path="procurement">
-        <button class="path__btn" type="button" aria-expanded="false"><span class="n">02</span><span>Комплектатор</span><svg class="ico"><use href="#i-ar"/></svg></button>
-        <div class="path__panel">
-          <p class="req">Закрыть позицию «настенное оформление» в спецификации: форматы, рамы, материалы, маркировка, график поставки</p>
-          <div class="panel__grid">
-            <div>
-              <h4>Беру на себя</h4>
-              <ul class="ticks">
-                <li>Все позиции по спецификации: форматы, профили рам, остекление, крепёж</li>
-                <li>Цветопроба и приёмка тиража: одинаковый оттенок на всей партии</li>
-                <li>Маркировка каждой работы по коду позиции</li>
-                <li>Обрешётка, защита углов и схема развески для монтажной бригады</li>
-                <li>Одна точка ответственности за цвет и срок</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:18px;align-content:start">
-              <div><h4>Что прислать</h4><p class="txt">Спецификацию. Смету и сроки по готовой спецификации считаю бесплатно, 2–3 рабочих дня.</p></div>
-              <p class="panel__case"><b>Пример:</b> Radisson «Горизонт» — 300+ работ по брендбуку за месяц, в паре с комплектатором.</p>
+      <div class="fmt__panel" data-f="object" role="tabpanel" hidden>
+        <div class="fmt__main">
+          <div class="fmt__role"><span class="label">Моя роль</span><p>Веду арт-часть объекта целиком: от технической концепции до партии, готовой к развеске. Если на объекте есть дизайнер, работаю в связке с ним.</p></div>
+          <div class="fmt__cols">
+            <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Что за объект: зоны, количество номеров или залов</li><li>Есть ли дизайн-концепция интерьера и бренд-стандарт</li><li>Дата открытия</li><li>Условия эксплуатации: влажные зоны, проходимость, свет</li><li>Нужны ли работы под заказ с передачей прав</li></ul></div>
+            <div class="fmt__side">
+              <div><h4>Что прислать</h4><p class="txt">Планировки, концепцию интерьера, если она есть, и дату открытия.</p></div>
+              <div><h4>Первый результат</h4><p class="txt">Техническая арт-концепция: зоны, форматы, бюджет. Отдельный этап, его стоимость зачитывается в заказ.</p></div>
+              <p class="panel__case"><b>Так было:</b> отель «Любоград», Москва — 200+ работ под ключ за месяц. World Class Exclusive — зеркала в рамах длиной более 5 метров.</p>
             </div>
           </div>
-          <div class="panel__cta"><a class="btn btn--accent" data-wa="Здравствуйте, Нана. Я комплектатор, хочу отправить спецификацию на расчёт." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Отправить спецификацию</a><a class="btn btn--line" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a></div>
         </div>
-      </div>
-
-      <div class="path" id="task-hotel" data-path="hotel">
-        <button class="path__btn" type="button" aria-expanded="false"><span class="n">03</span><span>Владелец или управляющий отеля</span><svg class="ico"><use href="#i-ar"/></svg></button>
-        <div class="path__panel">
-          <p class="req">Номерной фонд, лобби и коридоры к дате открытия, в одном оттенке во всех номерах</p>
-          <div class="panel__grid">
-            <div>
-              <h4>Беру на себя</h4>
-              <ul class="ticks">
-                <li>Техническая арт-концепция: что, где, в каком формате и профиле</li>
-                <li>Тираж от 20 до сотен работ с цветопробой и приёмкой</li>
-                <li>Акрил в номерах и скрытый антивандальный крепёж</li>
-                <li>График производства от даты открытия</li>
-                <li>Права на работы под заказ по договору: их можно использовать в рекламе отеля</li>
-                <li>Архив файлов и цветопроб: замена и следующие очереди в том же оттенке</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:18px;align-content:start">
-              <div><h4>Что прислать</h4><p class="txt">Планировки, концепцию дизайнера и дату открытия.</p></div>
-              <p class="panel__case"><b>Пример:</b> отель «Любоград», Москва — 200+ работ под ключ за месяц.</p>
-            </div>
+        <div class="compose">
+          <span class="label">Первое сообщение</span>
+          <div class="who" role="group" aria-label="Кто вы"><button type="button" data-msg="Здравствуйте, Нана. У нас отель, арт-часть пока не продумана. Хотим обсудить, как вы ведёте её под ключ." aria-pressed="true">Отель</button><button type="button" data-msg="Здравствуйте, Нана. У нас ресторан, арт-часть пока не продумана. Хотим обсудить оформление к открытию." aria-pressed="false">Ресторан или кафе</button><button type="button" data-msg="Здравствуйте, Нана. У нас коммерческий объект, арт-часть пока не продумана. Хотим обсудить, как вы можете её вести." aria-pressed="false">Офис или клуб</button><button type="button" data-msg="Здравствуйте, Нана. Мы девелопер, нужен единый стандарт оформления для лобби и квартир. Хотим обсудить." aria-pressed="false">ЖК и апартаменты</button></div>
+          <textarea rows="4" aria-label="Текст первого сообщения"></textarea>
+          <p class="cap">Можно дописать детали: город, сроки, количество работ.</p>
+          <div class="compose__btns">
+            <a class="btn btn--accent js-wa" href="https://wa.me/79381218645" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+            <button class="btn btn--line js-tg" type="button"><svg class="ico"><use href="#i-tg"/></svg>Скопировать для Telegram</button>
           </div>
-          <div class="panel__cta"><a class="btn btn--accent" data-wa="Здравствуйте, Нана. У нас отель, хотим обсудить арт-программу." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Обсудить отель</a><a class="btn btn--line" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a></div>
+          <p class="cap js-status" aria-live="polite"></p>
         </div>
       </div>
-
-      <div class="path" id="task-commercial" data-path="commercial">
-        <button class="path__btn" type="button" aria-expanded="false"><span class="n">04</span><span>Ресторан, офис, фитнес-клуб</span><svg class="ico"><use href="#i-ar"/></svg></button>
-        <div class="path__panel">
-          <p class="req">Оформить зал, бар или офис под концепцию интерьера и сдать к открытию</p>
-          <div class="panel__grid">
-            <div>
-              <h4>Беру на себя</h4>
-              <ul class="ticks">
-                <li>Подбор и работы под заказ в логике архитектуры интерьера</li>
-                <li>Материалы под эксплуатацию: акрил у пара и в проходных зонах, антиблик под вечерний свет</li>
-                <li>Крупные форматы: разрешение файла, жёсткость остекления и вес рамы считаю заранее</li>
-                <li>Поставка к открытию</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:18px;align-content:start">
-              <div><h4>Что прислать</h4><p class="txt">Концепцию или фото зала, план и дату открытия.</p></div>
-              <p class="panel__case"><b>Пример:</b> World Class Exclusive, Ростов-на-Дону — зеркала в рамах длиной более 5 метров.</p>
-            </div>
-          </div>
-          <div class="panel__cta"><a class="btn btn--accent" data-wa="Здравствуйте, Нана. Хочу обсудить оформление коммерческого объекта." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Обсудить объект</a><a class="btn btn--line" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a></div>
-        </div>
-      </div>
-
-      <div class="path" id="task-developer" data-path="developer">
-        <button class="path__btn" type="button" aria-expanded="false"><span class="n">05</span><span>Девелопер: ЖК и апартаменты</span><svg class="ico"><use href="#i-ar"/></svg></button>
-        <div class="path__panel">
-          <p class="req">Единый стандарт для лобби, шоурумов и квартир, с точным повтором на следующие очереди</p>
-          <div class="panel__grid">
-            <div>
-              <h4>Беру на себя</h4>
-              <ul class="ticks">
-                <li>Крупные форматы для лобби и холлов в логике архитектуры здания</li>
-                <li>Стандарт для меблированных квартир и арендных юнитов</li>
-                <li>Файлы и цветопробы хранятся: серия повторяется на новой очереди</li>
-                <li>Быстрая замена изношенной работы в том же оттенке</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:18px;align-content:start">
-              <div><h4>Что прислать</h4><p class="txt">Планировки зон, дизайн-концепцию и график очередей.</p></div>
-              <p class="panel__case"><b>Пример:</b> сеть апартаментов в Ростове-на-Дону — единое оформление всех квартир.</p>
-            </div>
-          </div>
-          <div class="panel__cta"><a class="btn btn--accent" data-wa="Здравствуйте, Нана. Я представляю девелопера, хотим обсудить оформление объекта." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Обсудить объект</a><a class="btn btn--line" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a></div>
-        </div>
-      </div>
-
-      <div class="path" id="task-private" data-path="private">
-        <button class="path__btn" type="button" aria-expanded="false"><span class="n">06</span><span>Частный дом или квартира</span><svg class="ico"><use href="#i-ar"/></svg></button>
-        <div class="path__panel">
-          <p class="req">Подобрать работы под архитектуру, свет и пропорции дома</p>
-          <div class="panel__grid">
-            <div>
-              <h4>Беру на себя</h4>
-              <ul class="ticks">
-                <li>Формат считаю от стены и мебели, затем кадрирую изображение</li>
-                <li>Подбор живописи и графики у авторов или работа под заказ</li>
-                <li>Бескислотное паспарту, антибликовое или музейное стекло</li>
-                <li>Композиции из нескольких работ со схемой развески</li>
-                <li>Работаю напрямую и вместе с вашим дизайнером</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:18px;align-content:start">
+      <div class="fmt__panel" data-f="home" role="tabpanel" hidden>
+        <div class="fmt__main">
+          <div class="fmt__role"><span class="label">Моя роль</span><p>Подбираю работы под архитектуру, свет и пропорции дома. Работаю напрямую или вместе с вашим дизайнером.</p></div>
+          <div class="fmt__cols">
+            <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Какие стены и комнаты, их размеры</li><li>Свет: окна, направленные светильники</li><li>Что стоит у стен: мебель, высота</li><li>Есть ли проект интерьера или дизайнер</li><li>Нужна живопись и графика авторов или работа под заказ</li></ul></div>
+            <div class="fmt__side">
               <div><h4>Что прислать</h4><p class="txt">Фото и размеры стен, проект интерьера, если он есть.</p></div>
+              <div><h4>Первый результат</h4><p class="txt">Предложение по работам, формату и рамам под ваши стены. Подбор — отдельный этап, его стоимость зачитывается в заказ.</p></div>
               <p class="panel__case"><b>Опыт:</b> больше 100 частных интерьеров с 2014 года.</p>
             </div>
           </div>
-          <div class="panel__cta"><a class="btn btn--accent" data-wa="Здравствуйте, Нана. Хочу обсудить работы для дома." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Обсудить дом</a><a class="btn btn--line" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a></div>
+        </div>
+        <div class="compose">
+          <span class="label">Первое сообщение</span>
+          <div class="who" role="group" aria-label="Кто вы"><button type="button" data-msg="Здравствуйте, Нана. Хочу подобрать работы для дома." aria-pressed="true">Напрямую</button><button type="button" data-msg="Здравствуйте, Нана. Хочу подобрать работы для дома, у меня есть дизайнер интерьера." aria-pressed="false">Вместе с дизайнером</button></div>
+          <textarea rows="4" aria-label="Текст первого сообщения"></textarea>
+          <p class="cap">Можно дописать детали: город, сроки, количество работ.</p>
+          <div class="compose__btns">
+            <a class="btn btn--accent js-wa" href="https://wa.me/79381218645" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+            <button class="btn btn--line js-tg" type="button"><svg class="ico"><use href="#i-tg"/></svg>Скопировать для Telegram</button>
+          </div>
+          <p class="cap js-status" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -664,35 +626,44 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   }), { rootMargin: '0px 0px -10% 0px' });
   $$('[data-reveal]').forEach(el => io.observe(el));
 
-  /* задачи: на ПК вкладки, на телефоне раскрывающийся список */
-  const paths = $$('.path');
-  const desk = matchMedia('(min-width:1024px)');
-  function open(key, scroll) {
-    paths.forEach(p => {
-      const on = p.dataset.path === key;
-      p.classList.toggle('is-open', on);
-      $('.path__btn', p).setAttribute('aria-expanded', on);
-    });
+  /* знакомство: формат работы и первое сообщение */
+  const tabs = $$('.fmt__tabs button'), panels = $$('.fmt__panel');
+  function setFmt(f, scroll) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.f === f));
+    panels.forEach(p => p.hidden = p.dataset.f !== f);
     if (scroll) {
-      const target = desk.matches ? $('#paths') : $('#task-' + key);
-      const y = target.getBoundingClientRect().top + scrollY - (desk.matches ? 96 : 64);
+      const y = $('#fmt').getBoundingClientRect().top + scrollY - (innerWidth >= 1024 ? 96 : 72);
       scrollTo({ top: y, behavior: 'smooth' });
     }
   }
-  paths.forEach(p => $('.path__btn', p).addEventListener('click', () => {
-    const isOpen = p.classList.contains('is-open');
-    if (isOpen && !desk.matches) { p.classList.remove('is-open'); $('.path__btn', p).setAttribute('aria-expanded', false); }
-    else open(p.dataset.path, false);
-  }));
-  $$('.chip').forEach(c => c.addEventListener('click', e => { e.preventDefault(); open(c.dataset.path, true); history.replaceState(null, '', '#task-' + c.dataset.path); }));
-  const fromHash = location.hash.replace('#task-', '');
-  if (paths.some(p => p.dataset.path === fromHash)) open(fromHash, false);
-  else if (desk.matches) open('designer', false);
-  desk.addEventListener('change', () => { if (desk.matches && !paths.some(p => p.classList.contains('is-open'))) open('designer', false); });
+  tabs.forEach(t => t.addEventListener('click', () => setFmt(t.dataset.f, false)));
+  $$('.way').forEach(w => w.addEventListener('click', e => { e.preventDefault(); setFmt(w.dataset.f, true); history.replaceState(null, '', '#intro-' + w.dataset.f); }));
+  const hf = location.hash.replace('#intro-', '');
+  if (tabs.some(t => t.dataset.f === hf)) setFmt(hf, false);
+
+  panels.forEach(p => {
+    const ta = $('textarea', p), wa = $('.js-wa', p), tg = $('.js-tg', p), st = $('.js-status', p);
+    const who = $$('.who button', p);
+    const sync = () => wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(ta.value.trim());
+    const pick = b => { who.forEach(x => x.setAttribute('aria-pressed', x === b)); ta.value = b.dataset.msg; sync(); };
+    who.forEach(b => b.addEventListener('click', () => pick(b)));
+    ta.addEventListener('input', sync);
+    wa.addEventListener('click', sync);
+    tg.addEventListener('click', () => {
+      const text = ta.value.trim();
+      const done = () => st.textContent = 'Текст скопирован. Вставьте его в чат с Наной.';
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => {});
+      else { ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+      window.open('https://t.me/nanakulidzhanova', '_blank', 'noopener');
+    });
+    pick(who[0]);
+  });
 
   /* нижняя панель на телефоне: после первого экрана и до контактов */
-  const dock = $('#dock'); let heroOut = false, contactIn = false;
-  const upd = () => dock.classList.toggle('is-on', heroOut && !contactIn);
+  const dock = $('#dock'); let heroOut = false, contactIn = false; const composeIn = new Set();
+  const upd = () => dock.classList.toggle('is-on', heroOut && !contactIn && composeIn.size === 0);
+  const cio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? composeIn.add(e.target) : composeIn.delete(e.target)); upd(); });
+  $$('.compose').forEach(el => cio.observe(el));
   new IntersectionObserver(es => { heroOut = !es[0].isIntersecting; upd(); }, { rootMargin: '-40% 0px 0px 0px' }).observe($('.hero'));
   new IntersectionObserver(es => { contactIn = es[0].isIntersecting; upd(); }).observe($('#contact'));
 })();
