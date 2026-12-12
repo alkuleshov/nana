@@ -41,6 +41,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
+h1,h2,h3,.display,.fmt__role p,.fmt__t,.way__t{text-wrap:balance}
+p,li,.way__s,.fmt__s,blockquote{text-wrap:pretty}
+html{hyphens:manual}
 .wordmark{font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .cap{font-size:13px;line-height:1.4;color:var(--slate)}
 .label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:450}
@@ -94,12 +97,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 @media(min-width:1024px) and (max-width:1199px){.nav{gap:20px}.lang{margin-left:20px;gap:10px}}
 
 .hero{--av:clamp(76px,16vw,150px);--nk:.112;padding:78px 0 8px}
-.hero__in{display:grid;grid-template-columns:var(--av) minmax(0,1fr);column-gap:16px;grid-template-areas:"pic role" "pic name" "lead lead" "ask ask";width:100%}
+.hero__in{display:grid;align-content:start;grid-template-columns:var(--av) minmax(0,1fr);column-gap:16px;grid-template-areas:"pic role" "pic name" "lead lead" "ask ask";width:100%}
 .hero__text{display:contents}
-.hero__pic{grid-area:pic;margin:0;align-self:center}
-.hero__pic img{width:var(--av);height:var(--av);object-fit:cover;object-position:50% 24%;border-radius:var(--r)}
-.hero__role{grid-area:role;align-self:end;text-transform:none;letter-spacing:.01em;font-size:13px;line-height:1.35}
-.hero__name{grid-area:name;align-self:start;white-space:nowrap;font-size:min(64px,calc((100vw - 2 * var(--pad) - var(--av) - 16px) * var(--nk)));line-height:1.02;margin:6px 0 0}
+.hero__pic{grid-area:pic;margin:0;align-self:stretch;position:relative;width:var(--av);min-height:var(--av)}
+.hero__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:var(--r)}
+.hero__role{grid-area:role;align-self:start;text-transform:none;letter-spacing:.01em;font-size:13px;line-height:1.35}
+.hero__name{grid-area:name;align-self:end;white-space:nowrap;font-size:min(64px,calc((100vw - 2 * var(--pad) - var(--av) - 16px) * var(--nk)));line-height:1.02;margin:8px 0 0}
 .hero__lead{grid-area:lead;margin-top:20px}
 .hero__lead .display{font-size:clamp(19px,4.8vw,30px);line-height:1.22}
 .hero__lead p{display:none}
@@ -145,7 +148,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .way{grid-template-columns:auto 1fr 16px;column-gap:16px;padding:12px 0}
   .way__s{grid-row:1;grid-column:2;text-align:right}
   .way .ico{grid-row:1;grid-column:3}
-  .hero__pic{order:0;grid-area:auto;align-self:stretch;margin:0;display:flex;flex-direction:column;min-height:0}
+  .hero__pic{order:0;grid-area:auto;align-self:stretch;margin:0;display:flex;flex-direction:column;min-height:0;position:static;width:auto}
+  .hero__in{align-content:normal}
   .hero__ph{position:relative;flex:1;min-height:0}
   .hero__pic img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-position:50% 20%;border-radius:0}
   .hero__pic figcaption{margin-top:10px}
@@ -153,8 +157,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 @media(max-width:1023px){.hero__pic figcaption{display:none}}
 
 @media(max-width:1023px){
-  html[lang=hy] .hero{--nk:.094}
-  html[lang=hy] .hero__role{font-size:12px}
+  html[lang=hy] .hero{--nk:.106}
+  html[lang=hy] .hero__role{font-size:12.5px;line-height:1.3}
   html[lang=hy] .hero__lead .display{font-size:clamp(16px,4.1vw,26px);line-height:1.25}
   html[lang=hy] .way__t{font-size:14.5px}
   html[lang=hy] .way__s{font-size:11.5px}
@@ -355,7 +359,7 @@ html[lang=hy] .way__s{font-size:12px}
         <span class="label">Ծանոթություն</span>
         <p class="ask__lead">Աշխատանքի ձևաչափը կախված է նրանից, թե ինչով եք դիմում</p>
         <div class="ways">
-          <a class="way" href="#intro" data-f="project"><span class="way__t">Ունեմ նախագիծ կամ սպեցիֆիկացիա</span><span class="way__s">դիզայներներին, ճարտարապետական բյուրոներին, կոմպլեկտավորողներին</span><svg class="ico"><use href="#i-ar"/></svg></a>
+          <a class="way" href="#intro" data-f="project"><span class="way__t">Ունեմ նախագիծ կամ սպեցիֆիկացիա</span><span class="way__s">դիզայներներին, բյուրոներին, կոմպլեկտավորողներին</span><svg class="ico"><use href="#i-ar"/></svg></a>
           <a class="way" href="#intro" data-f="object"><span class="way__t">Ունեմ օբյեկտ, արվեստային մասը դեռ չկա</span><span class="way__s">հյուրանոցներին, ռեստորաններին, կառուցապատողներին</span><svg class="ico"><use href="#i-ar"/></svg></a>
           <a class="way" href="#intro" data-f="home"><span class="way__t">Սա իմ տունն է</span><span class="way__s">մասնավոր պատվիրատուներին</span><svg class="ico"><use href="#i-ar"/></svg></a>
         </div>
@@ -384,7 +388,7 @@ html[lang=hy] .way__s{font-size:12px}
 
     <div class="fmt" id="fmt">
       <div class="fmt__tabs" role="tablist" aria-label="Աշխատանքի ձևաչափ">
-        <button type="button" role="tab" data-f="project" aria-selected="true"><span class="fmt__t">Ունեմ նախագիծ կամ սպեցիֆիկացիա</span><span class="fmt__s">դիզայներներին, ճարտարապետական բյուրոներին, կոմպլեկտավորողներին</span></button>
+        <button type="button" role="tab" data-f="project" aria-selected="true"><span class="fmt__t">Ունեմ նախագիծ կամ սպեցիֆիկացիա</span><span class="fmt__s">դիզայներներին, բյուրոներին, կոմպլեկտավորողներին</span></button>
         <button type="button" role="tab" data-f="object" aria-selected="false"><span class="fmt__t">Ունեմ օբյեկտ, արվեստային մասը դեռ չկա</span><span class="fmt__s">հյուրանոցներին, ռեստորաններին, գրասենյակներին, կառուցապատողներին</span></button>
         <button type="button" role="tab" data-f="home" aria-selected="false"><span class="fmt__t">Սա իմ տունն է</span><span class="fmt__s">մասնավոր պատվիրատուներին</span></button>
       </div>
