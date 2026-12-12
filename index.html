@@ -315,9 +315,11 @@ html[lang=hy] .compose textarea{font-size:14.5px}
 @media(min-width:1024px){.about{grid-template-columns:minmax(0,1fr)}.about__txt{max-width:900px}.facts{grid-template-columns:repeat(4,1fr)}}
 
 .contact{margin-top:clamp(80px,10vw,150px);background:var(--block);padding:clamp(56px,8vw,110px) 0}
+.contact{scroll-margin-top:14px}
 .contact__grid{display:grid;gap:32px}
 .phone{display:block;font-size:clamp(34px,4.6vw,56px);font-weight:350;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;margin:8px 0 22px}
 .contact__btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:599px){.contact{padding:34px 0 30px;scroll-margin-top:34px}.contact__grid{gap:20px}}
 @media(min-width:1024px){.contact__grid{grid-template-columns:6fr 6fr;gap:72px;align-items:end}}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:28px;padding-bottom:calc(96px + env(safe-area-inset-bottom));font-size:13px;color:var(--slate)}
 @media(min-width:1024px){.foot{padding-bottom:32px}}
