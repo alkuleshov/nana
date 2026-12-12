@@ -74,23 +74,27 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
 @media(min-width:960px){.nav{display:flex;align-items:center;gap:36px}.hdr__in{height:78px}}
 
 /* hero */
-.hero{padding-top:104px}
-.hero__text{display:grid;gap:26px}
-.hero__side{display:grid;gap:28px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:84px 0 14px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 85% 44% at 50% 80%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 85% 44% at 50% 80%,#000 25%,transparent 100%);opacity:.75;pointer-events:none}
+.hero__grid{position:relative;flex:1;display:flex;flex-direction:column;width:100%}
+.hero__text{display:grid;gap:18px;align-content:start}
+@media(max-width:719px){.hero .lead{font-size:16.5px}}
 .hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 @media(max-width:480px){.hero__cta .btn{padding:0 20px}.hero__cta .round{width:46px;height:46px}}
 @media(min-width:1100px){
-  .hero{padding-top:128px}
-  .hero__text{grid-template-columns:1.7fr 1fr;align-items:end;gap:64px}
+  .hero{padding:96px 0 24px}
+  .hero__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+  .hero__text{align-content:center;gap:26px;padding-bottom:3vh}
+  .hero h1{font-size:clamp(44px,4.2vw,76px)}
+  .hero::before{-webkit-mask-image:radial-gradient(ellipse 46% 72% at 71% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 46% 72% at 71% 56%,#000 30%,transparent 100%)}
 }
 
 /* wall — «развеска» */
-.wall{position:relative;margin-top:44px;aspect-ratio:1/.98}
-.wall__grid{position:absolute;top:-8%;bottom:-8%;left:calc(50% - 50vw);right:calc(50% - 50vw);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:center;-webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 70% 62% at 50% 50%,#000 30%,transparent 100%);pointer-events:none}
+.wall{position:relative;flex:1 1 auto;min-height:270px;margin-top:18px}
 .wall__stage{position:absolute;inset:0}
-.axis{position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line-2);opacity:0;transition:opacity .8s}
+.axis{position:absolute;left:0;right:0;top:50%;transition:opacity .8s,top 1s var(--ease);border-top:1px dashed var(--line-2);opacity:0;transition:opacity .8s}
 .axis span{position:absolute;right:0;top:-24px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.wall[data-mode="salon"] .axis{opacity:1}
+.wall.has-axis[data-mode="salon"] .axis{opacity:1}
 .piece{position:absolute;left:50%;top:50%;width:10%;transform:translate(-50%,-50%) scale(var(--s,1));transition:left 1s var(--ease),top 1s var(--ease),width 1s var(--ease),transform 1s var(--ease),opacity .8s var(--ease)}
 .wall:not(.is-ready) .piece{opacity:0!important;--s:.94}
 .wall.is-spin .piece,.wall.no-anim .piece{transition:opacity .8s var(--ease)}
@@ -103,7 +107,7 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
 .wall__ui{display:none}
 @media(max-width:719px){.dim--top,.axis span{display:none}}
 @media(min-width:720px){
-  .wall{aspect-ratio:100/58;margin-top:64px}
+  .wall{min-height:420px;margin-top:32px}
   .wall__ui{z-index:5;display:flex;position:absolute;left:0;right:0;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);pointer-events:none}
   .wall__ui--top{top:0}
   .wall__ui--bot{bottom:0}
@@ -113,7 +117,7 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
   .modes button:not([aria-pressed="true"]):hover{color:var(--ink)}
   .cap{transition:opacity .3s}
 }
-@media(min-width:1100px){.wall{aspect-ratio:100/46;margin-top:48px}}
+@media(min-width:1100px){.wall{margin-top:0;min-height:0}}
 
 /* frames */
 .f{position:relative;container-type:inline-size;width:100%;aspect-ratio:var(--a,.75);background:var(--frame);box-shadow:0 1px 2px rgba(24,26,31,.2),0 24px 38px -22px rgba(24,26,31,.55);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
@@ -155,7 +159,7 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
 .art--portrait span{font-size:15cqw;font-weight:200;letter-spacing:.2em;color:var(--ink);padding-left:.2em;opacity:.85}
 
 /* stats */
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:34px 22px;margin-top:clamp(64px,8vw,120px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:34px 22px;margin-top:clamp(48px,6vw,96px)}
 .stat{border-top:1px solid var(--line-2);padding-top:18px}
 .stat b{display:block;font-weight:250;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.03em;color:var(--ink)}
 .stat span{display:block;margin-top:12px;font-size:14px;line-height:1.45;max-width:17em}
@@ -324,55 +328,52 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
 
 <main id="top">
 
-<!-- ═══ HERO ═══ -->
+<!-- ═══ HERO: первый экран целиком (текст + стена) ═══ -->
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero__grid">
     <div class="hero__text">
-      <div>
-        <span class="eyebrow" data-reveal>Арт-консультант · с 2014 года</span>
-        <h1 style="margin-top:22px" data-reveal>Оформление стен для отелей, ресторанов и интерьеров</h1>
-      </div>
-      <div class="hero__side" data-reveal>
-        <p class="lead">Подбор работ, контроль печати и цвета, рамы собственного производства. Тиражи от 20 до 200+ работ — в&nbsp;срок.</p>
-        <div class="hero__cta" id="heroCta">
-          <a class="btn btn--ink" href="#contact">Обсудить объект</a>
-          <!-- Ссылки дублируются в блоке «Контакты» и в нижней панели на телефоне -->
-          <a class="round" href="https://instagram.com/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
-          <a class="round" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a>
-          <a class="round" href="https://wa.me/79381218645" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
-        </div>
+      <span class="eyebrow" data-reveal>Арт-консультант · с 2014 года</span>
+      <h1 data-reveal>Оформление стен для отелей, ресторанов и интерьеров</h1>
+      <p class="lead" data-reveal>Подбор работ, контроль печати и цвета, рамы собственного производства. Тиражи от 20 до 200+ работ — в&nbsp;срок.</p>
+      <div class="hero__cta" id="heroCta" data-reveal>
+        <a class="btn btn--ink" href="#contact">Обсудить объект</a>
+        <a class="round" href="https://instagram.com/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+        <a class="round" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a>
+        <a class="round" href="https://wa.me/79381218645" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
       </div>
     </div>
-
-    <!-- Фишка: стена с работами. Режимы: развеска / сетка / кольцо (ПК и планшет) -->
-    <div class="wall" data-mode="salon" aria-label="Пример развески работ">
-      <div class="wall__grid"></div>
-      <div class="wall__ui wall__ui--top">
-        <span>План развески</span>
-        <div class="modes" role="group" aria-label="Способ развески">
-          <button type="button" data-mode="salon" aria-pressed="true">Развеска</button>
-          <button type="button" data-mode="grid" aria-pressed="false">Сетка</button>
-          <button type="button" data-mode="ring" aria-pressed="false">Кольцо</button>
+      <!-- Фишка: стена с работами. Режимы: развеска / сетка / кольцо (ПК и планшет) -->
+      <div class="wall" data-mode="salon" aria-label="Пример развески работ">
+        <div class="wall__ui wall__ui--top">
+          <span>План развески</span>
+          <div class="modes" role="group" aria-label="Способ развески">
+            <button type="button" data-mode="salon" aria-pressed="true">Развеска</button>
+            <button type="button" data-mode="grid" aria-pressed="false">Сетка</button>
+            <button type="button" data-mode="ring" aria-pressed="false">Кольцо</button>
+          </div>
+        </div>
+        <div class="wall__stage">
+          <div class="axis"></div>
+          <div class="piece" data-k="4" data-cap="Белый багет · широкое паспарту" style="--a:.75;--d:9px"><div class="piece__in"><div class="f f--white f--thin"><div class="f__mat"><div class="art art--botanic"></div></div></div></div></div>
+          <div class="piece" data-k="9" data-cap="Зеркало в латунной раме" style="--a:1;--d:5px"><div class="piece__in"><div class="f f--brass f--round f--mirror"><div class="f__mat"><div class="art art--mirror"></div></div></div></div></div>
+          <div class="piece" data-k="1" data-cap="Дуб · паспарту · формат 50 × 70" style="--a:.714;--d:12px"><div class="piece__in"><div class="f f--oak"><div class="f__mat"><div class="art art--hills"></div></div></div><span class="dim"><span>50 × 70</span></span></div></div>
+          <div class="piece" data-k="3" data-cap="Чёрный багет · паспарту" style="--a:1.333;--d:8px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sea"></div></div></div><span class="dim dim--top"><span>80 × 60</span></span></div></div>
+          <div class="piece" data-k="7" data-cap="Дуб · без паспарту" style="--a:1.5;--d:10px"><div class="piece__in"><div class="f f--oak f--float"><div class="f__mat"><div class="art art--mono"></div></div></div><span class="dim"><span>90 × 60</span></span></div></div>
+          <div class="piece" data-k="6" data-cap="Чёрный багет · узкое паспарту" style="--a:.8;--d:6px"><div class="piece__in"><div class="f f--black" style="--mp:6cqw"><div class="f__mat"><div class="art art--fields"></div></div></div></div></div>
+          <div class="piece" data-k="8" data-cap="Чёрный багет · паспарту" style="--a:.714;--d:7px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--arch"></div></div></div></div></div>
+          <div class="piece" data-k="5" data-cap="Латунь · без паспарту" style="--a:1;--d:4px"><div class="piece__in"><div class="f f--brass f--thin f--float"><div class="f__mat"><div class="art art--line"></div></div></div></div></div>
+          <div class="piece" data-k="2" data-cap="Чёрный багет · паспарту" style="--a:1;--d:5px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sun"></div></div></div></div></div>
+        </div>
+        <div class="wall__ui wall__ui--bot">
+          <span class="cap" id="cap">Наведите на работу</span>
+          <span id="capN">01 — 09</span>
         </div>
       </div>
-      <div class="wall__stage">
-        <div class="axis"></div>
-        <div class="piece" data-k="4" data-cap="Белый багет · широкое паспарту" style="--a:.75;--d:9px"><div class="piece__in"><div class="f f--white f--thin"><div class="f__mat"><div class="art art--botanic"></div></div></div></div></div>
-        <div class="piece" data-k="9" data-cap="Зеркало в латунной раме" style="--a:1;--d:5px"><div class="piece__in"><div class="f f--brass f--round f--mirror"><div class="f__mat"><div class="art art--mirror"></div></div></div></div></div>
-        <div class="piece" data-k="1" data-cap="Дуб · паспарту · формат 50 × 70" style="--a:.714;--d:12px"><div class="piece__in"><div class="f f--oak"><div class="f__mat"><div class="art art--hills"></div></div></div><span class="dim"><span>50 × 70</span></span></div></div>
-        <div class="piece" data-k="3" data-cap="Чёрный багет · паспарту" style="--a:1.333;--d:8px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sea"></div></div></div><span class="dim dim--top"><span>80 × 60</span></span></div></div>
-        <div class="piece" data-k="7" data-cap="Дуб · без паспарту" style="--a:1.5;--d:10px"><div class="piece__in"><div class="f f--oak f--float"><div class="f__mat"><div class="art art--mono"></div></div></div><span class="dim"><span>90 × 60</span></span></div></div>
-        <div class="piece" data-k="6" data-cap="Чёрный багет · узкое паспарту" style="--a:.8;--d:6px"><div class="piece__in"><div class="f f--black" style="--mp:6cqw"><div class="f__mat"><div class="art art--fields"></div></div></div></div></div>
-        <div class="piece" data-k="8" data-cap="Чёрный багет · паспарту" style="--a:.714;--d:7px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--arch"></div></div></div></div></div>
-        <div class="piece" data-k="5" data-cap="Латунь · без паспарту" style="--a:1;--d:4px"><div class="piece__in"><div class="f f--brass f--thin f--float"><div class="f__mat"><div class="art art--line"></div></div></div></div></div>
-        <div class="piece" data-k="2" data-cap="Чёрный багет · паспарту" style="--a:1;--d:5px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sun"></div></div></div></div></div>
-      </div>
-      <div class="wall__ui wall__ui--bot">
-        <span class="cap" id="cap">Наведите на работу</span>
-        <span id="capN">01 — 09</span>
-      </div>
-    </div>
+  </div>
+</section>
 
+<section>
+  <div class="wrap">
     <ul class="stats" style="list-style:none">
       <li class="stat" data-reveal><b>300+</b><span>работ по брендбуку за месяц — Radisson «Горизонт»</span></li>
       <li class="stat" data-reveal><b>200+</b><span>работ под ключ за месяц — отель «Любоград»</span></li>
@@ -680,10 +681,12 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
   const byK = {}; pieces.forEach(p => byK[p.dataset.k] = p);
   const asp = p => parseFloat(p.style.getPropertyValue('--a'));
 
-  // координаты в долях ширины стены: [центр x, центр y, ширина]
-  const SALON = { cy: .42, it: { 4:[.11,.3183,.13], 9:[.11,.495,.12], 1:[.315,.42,.22], 3:[.585,.3075,.26], 7:[.585,.515,.24], 6:[.795,.3425,.10], 8:[.795,.505,.10], 5:[.915,.365,.08], 2:[.915,.475,.08] } };
-  const SALON_M = { cy: .4985, it: { 1:[.30,.33,.40], 3:[.735,.20,.40], 2:[.64,.485,.21], 9:[.86,.485,.15], 4:[.30,.80,.22], 6:[.70,.765,.24] } };
+  // координаты в условных единицах: [центр x, центр y, ширина]; композиция сама вписывается в стену
+  const SALON = { axis: .42, it: { 4:[.11,.3183,.13], 9:[.11,.495,.12], 1:[.315,.42,.22], 3:[.585,.3075,.26], 7:[.585,.515,.24], 6:[.795,.3425,.10], 8:[.795,.505,.10], 5:[.915,.365,.08], 2:[.915,.475,.08] } };
+  const SALON_SQ = { axis: .86, it: { 7:[.22,.7533,.32], 1:[.22,.3876,.32], 4:[.56,.7533,.16], 2:[.485,.5417,.14], 6:[.6475,.5395,.115], 3:[.56,.3239,.29], 8:[.81,.762,.14], 9:[.81,.5589,.14], 5:[.81,.3839,.14] } };
+  const SALON_M = { it: { 1:[.30,.33,.40], 3:[.735,.20,.40], 2:[.64,.485,.21], 9:[.86,.485,.15], 4:[.30,.80,.22], 6:[.70,.765,.24] } };
   const ORDER = ['4','1','3','6','5','9','2','7','8'];
+  const axisEl = $('.axis', wall), uiTop = $('.wall__ui--top', wall);
 
   let mode = 'salon', rot = 0, raf = 0, last = 0, paused = false, visible = true;
 
@@ -691,42 +694,61 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
     p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.width = w + 'px';
     p.style.setProperty('--s', s); p.style.opacity = o; p.style.zIndex = z;
   };
-  const salon = (W, H, L) => pieces.forEach(p => {
-    const v = L.it[p.dataset.k];
-    if (v) set(p, v[0] * W, H / 2 + (v[1] - L.cy) * W, v[2] * W);
-    else set(p, W / 2, H / 2, .08 * W, .6, 0, 0);
-  });
-  const grid = (W, H) => {
-    const rows = [ORDER.slice(0, 5), ORDER.slice(5)], g = .028 * W, maxH = (H * .74 - g) / 2;
-    let h = maxH;
-    rows.forEach(r => { const sa = r.reduce((s, k) => s + asp(byK[k]), 0); h = Math.min(h, (.86 * W - g * (r.length - 1)) / sa); });
+  // рабочая область стены с учётом панели режимов сверху и подписи снизу
+  const box = () => {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const ui = getComputedStyle(uiTop).display !== 'none';
+    const p = ui ? { t: 60, b: 44, l: 8, r: 8 } : { t: 6, b: 28, l: 0, r: 0 };
+    return { W, H, ui, ...p, w: W - p.l - p.r, h: H - p.t - p.b };
+  };
+  const pick = B => !B.ui ? SALON_M : (B.h / B.w < .6 ? SALON : SALON_SQ);
+  const salon = (B, L) => {
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    for (const k in L.it) { const [x, y, w] = L.it[k], h = w / asp(byK[k]);
+      x0 = Math.min(x0, x - w / 2); x1 = Math.max(x1, x + w / 2); y0 = Math.min(y0, y - h / 2); y1 = Math.max(y1, y + h / 2); }
+    const sc = Math.min(B.w * .96 / (x1 - x0), B.h * .9 / (y1 - y0));
+    const ox = B.l + (B.w - (x1 - x0) * sc) / 2 - x0 * sc, oy = B.t + (B.h - (y1 - y0) * sc) / 2 - y0 * sc;
+    pieces.forEach(p => {
+      const v = L.it[p.dataset.k];
+      if (v) set(p, ox + v[0] * sc, oy + v[1] * sc, v[2] * sc);
+      else set(p, B.W / 2, B.H / 2, .06 * B.W, .6, 0, 0);
+    });
+    wall.classList.toggle('has-axis', L.axis != null);
+    if (L.axis != null) axisEl.style.top = (oy + L.axis * sc) + 'px';
+  };
+  const grid = B => {
+    const rows = B.h / B.w < .6 ? [ORDER.slice(0, 5), ORDER.slice(5)] : [ORDER.slice(0, 3), ORDER.slice(3, 6), ORDER.slice(6)];
+    const g = .03 * Math.min(B.w, B.h), R = rows.length;
+    let h = (B.h * .9 - g * (R - 1)) / R;
+    rows.forEach(r => { const sa = r.reduce((s, k) => s + asp(byK[k]), 0); h = Math.min(h, (B.w * .92 - g * (r.length - 1)) / sa); });
+    const top = B.t + (B.h - (h * R + g * (R - 1))) / 2;
     rows.forEach((r, ri) => {
       const rw = r.reduce((s, k) => s + asp(byK[k]) * h, 0) + g * (r.length - 1);
-      let x = (W - rw) / 2; const y = H / 2 + (ri ? 1 : -1) * (h + g) / 2;
+      let x = B.l + (B.w - rw) / 2; const y = top + ri * (h + g) + h / 2;
       r.forEach(k => { const w = asp(byK[k]) * h; set(byK[k], x + w / 2, y, w); x += w + g; });
     });
   };
-  const ring = (W, H) => {
-    const n = ORDER.length, rx = .38 * W, ry = .27 * H, hb = .3 * H;
+  const ring = B => {
+    const n = ORDER.length, hb = Math.min(B.h * .3, B.w * .2), rx = B.w / 2 - hb * .75, ry = B.h / 2 - hb * .55;
+    const cx = B.l + B.w / 2, cy = B.t + B.h / 2;
     ORDER.forEach((k, i) => {
       const t = rot + i * 2 * Math.PI / n, d = (Math.sin(t) + 1) / 2;
-      set(byK[k], W / 2 + rx * Math.cos(t), H / 2 - .02 * H + ry * Math.sin(t), hb * asp(byK[k]), .56 + .44 * d, .5 + .5 * d, 1 + Math.round(d * 100));
+      set(byK[k], cx + rx * Math.cos(t), cy + ry * Math.sin(t), hb * asp(byK[k]), .56 + .44 * d, .5 + .5 * d, 1 + Math.round(d * 100));
     });
   };
 
-  const isMobile = () => stage.clientWidth < 680;
   function apply() {
-    const W = stage.clientWidth, H = stage.clientHeight;
-    if (isMobile()) mode = 'salon';
+    const B = box();
+    if (!B.ui) mode = 'salon';
     wall.dataset.mode = mode;
-    if (mode === 'salon') salon(W, H, isMobile() ? SALON_M : SALON);
-    else if (mode === 'grid') grid(W, H);
-    else ring(W, H);
+    if (mode === 'salon') salon(B, pick(B));
+    else if (mode === 'grid') grid(B);
+    else ring(B);
   }
   function tick(now) {
     if (mode !== 'ring') return;
     const dt = Math.min(now - last, 50); last = now;
-    if (!paused && visible) { rot += dt * .00011; ring(stage.clientWidth, stage.clientHeight); }
+    if (!paused && visible) { rot += dt * .00011; ring(box()); }
     raf = requestAnimationFrame(tick);
   }
   function setMode(m) {
@@ -751,12 +773,15 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
     setTimeout(() => pieces.forEach(p => p.style.transitionDelay = ''), 2200);
   }));
 
-  let rt; addEventListener('resize', () => {
+  let rt, lastW = 0, lastH = 0;
+  new ResizeObserver(() => {
+    if (stage.clientWidth === lastW && stage.clientHeight === lastH) return;
+    lastW = stage.clientWidth; lastH = stage.clientHeight;
     clearTimeout(rt); rt = setTimeout(() => {
       wall.classList.add('no-anim'); apply();
       requestAnimationFrame(() => wall.classList.remove('no-anim'));
     }, 120);
-  });
+  }).observe(stage);
   new IntersectionObserver(es => visible = es[0].isIntersecting).observe(wall);
 
   // параллакс и подпись к работе (только мышь)
