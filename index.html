@@ -62,7 +62,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.96);transition:border-color .3s;border-bottom:1px solid transparent}
 .hdr.is-scrolled{border-bottom-color:var(--line)}
 .hdr__in{display:flex;align-items:center;justify-content:space-between;height:60px}
-.hdr .wordmark{font-size:13px}
+.hdr .wordmark{font-size:13px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.hdr.show-name .wordmark{opacity:1;visibility:visible}
 .nav{display:none}
 .nav a:not(.btn){font-size:14px;color:var(--ink);padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s}
 .nav a:not(.btn):hover{border-bottom-color:var(--ink)}
@@ -286,7 +287,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     </div>
     <figure class="hero__pic" data-reveal>
       <div class="hero__ph"><img src="img/nana-portrait.jpg" alt="Нана Кулиджанова" width="900" height="1200" fetchpriority="high"></div>
-      <figcaption class="cap">Нана Кулиджанова · арт-консультант · производство и комплектация</figcaption>
+      <figcaption class="cap">Арт-консультант · производство и комплектация</figcaption>
     </figure>
   </div>
 </section>
@@ -619,6 +620,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   const hdr = $('.hdr');
   const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  /* имя в шапке появляется, когда крупное имя на первом экране ушло вверх */
+  const heroName = $('.hero__name');
+  if (heroName) {
+    new IntersectionObserver(([e]) => {
+      hdr.classList.toggle('show-name', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(heroName);
+  } else hdr.classList.add('show-name');
 
   /* появление */
   const io = new IntersectionObserver(es => es.forEach(e => {
