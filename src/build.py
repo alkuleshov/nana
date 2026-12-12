@@ -97,6 +97,9 @@ def build(lang):
           "sameAs": ["https://t.me/nanakulidzhanova"], "knowsAbout": knows}
     s = s.replace('<!--@JSONLD-->', '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + '\n</script>', 1)
     s = s.replace('<!--@LANG-->', lang_switcher(lang), 1)
+    # диапазоны 2–3 не рвём; разделитель «/» в списке клиентов остаётся в конце строки
+    s = re.sub(r'(\d)([–—])(\d)', '\\1\u2060\\2\u2060\\3', s)
+    s = s.replace(' <span>/</span> ', '<span>&nbsp;/</span> ')
     # комментарии убираем
     s = re.sub(r'<!--(?!\[).*?-->', '', s, flags=re.S)
     s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)

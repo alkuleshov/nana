@@ -256,7 +256,11 @@ html[lang=hy] .way__s{font-size:12px}
 .case:hover .case__draw{color:var(--accent)}
 .case__body{padding-top:20px;display:grid;gap:10px}
 .case__nums{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 4px}
-.case__nums div{display:grid}
+.case__nums div{display:grid;max-width:calc(50% - 14px)}
+.case__nums b{overflow-wrap:anywhere}
+html[lang=hy] .case__nums b{font-size:28px}
+html[lang=hy] .case__nums span{font-size:12.5px;line-height:1.35}
+html[lang=hy] .compose textarea{font-size:14.5px}
 .case__nums b{font-size:32px;font-weight:350;line-height:1.1;color:var(--ink)}
 .case__nums span{font-size:13px;color:var(--slate)}
 .case__row{display:grid;gap:4px;font-size:15px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
@@ -750,6 +754,7 @@ html[lang=hy] .way__s{font-size:12px}
   function setFmt(f, scroll) {
     tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.f === f));
     panels.forEach(p => p.hidden = p.dataset.f !== f);
+    panels.forEach(p => { if (!p.hidden) { const t = p.querySelector('textarea'); if (t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; } } });
     if (scroll) {
       let y;
       if (innerWidth >= 1024) y = $('#fmt').getBoundingClientRect().top + scrollY - 96;
@@ -771,7 +776,8 @@ html[lang=hy] .way__s{font-size:12px}
   panels.forEach(p => {
     const ta = $('textarea', p), wa = $('.js-wa', p), tg = $('.js-tg', p), st = $('.js-status', p);
     const who = $$('.who button', p);
-    const sync = () => wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(ta.value.trim());
+    const fit = () => { if (!ta.offsetParent) return; ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; };
+    const sync = () => { fit(); wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(ta.value.trim()); };
     const pick = b => { who.forEach(x => x.setAttribute('aria-pressed', x === b)); ta.value = b.dataset.msg; sync(); };
     who.forEach(b => b.addEventListener('click', () => pick(b)));
     ta.addEventListener('input', sync);
