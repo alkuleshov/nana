@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Нана Кулиджанова — оформление стен для отелей, ресторанов и интерьеров</title>
+<title>Нана Кулиджанова — оформление стен для отелей, коммерции и частных интерьеров</title>
 <meta name="description" content="Арт-консультант с 2014 года: подбор работ, контроль печати и цвета, рамы собственного производства. Тиражи от 20 до 200+ работ в срок.">
 <meta name="theme-color" content="#F4F5F7">
 <link rel="canonical" href="https://nanakulidzhanova.studio/">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5/index.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Студия Наны Кулиджановой","url":"https://nanakulidzhanova.studio/","foundingDate":"2014","email":"nanakulidzhanova@gmail.com","telephone":"+79381218645","founder":{"@type":"Person","name":"Нана Кулиджанова","jobTitle":"Арт-консультант"},"sameAs":["https://instagram.com/nanakulidzhanova"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Студия Наны Кулиджановой","url":"https://nanakulidzhanova.studio/","foundingDate":"2014","telephone":"+79381218645","founder":{"@type":"Person","name":"Нана Кулиджанова","jobTitle":"Арт-консультант"}}
 </script>
 <style>
 :root{
@@ -274,6 +274,13 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
 .ct .ico{width:24px;height:24px;color:#9EA3AB}
 .ct__arr{width:20px;height:20px;transition:transform .45s var(--ease)}
 @media(hover:hover){.ct:hover{padding-left:10px}.ct:hover .ct__arr{transform:translateX(4px)}}
+.reach{display:grid;gap:0;border-top:1px solid #2E3138;padding-top:28px}
+.phone{display:block;margin:12px 0 30px;font-size:clamp(36px,5vw,64px);font-weight:300;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.reach__btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn--light{background:#fff;color:var(--ink)}
+.btn--light:hover{background:#E6E8EB}
+.btn--ghost{border:1px solid #3B3F47;color:#fff}
+.btn--ghost:hover{border-color:#fff}
 .legal{margin-top:36px;font-size:13.5px;color:#868B94;max-width:40em}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:56px 0 calc(110px + env(safe-area-inset-bottom));margin-top:64px;border-top:1px solid #2E3138;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6F747D}
 @media(min-width:960px){
@@ -283,9 +290,9 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
 }
 
 /* mobile dock */
-.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(24,26,31,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px -12px rgba(24,26,31,.55);transform:translate(-50%,140%);transition:transform .6s var(--ease)}
+.dock{position:fixed;left:50%;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(24,26,31,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px -12px rgba(24,26,31,.55);transform:translate(-50%,140%);transition:transform .6s var(--ease)}
 .dock.is-on{transform:translate(-50%,0)}
-.dock a{width:52px;height:48px;border-radius:999px;display:grid;place-items:center;color:#fff}
+.dock a{height:48px;padding:0 20px;border-radius:999px;display:flex;align-items:center;gap:9px;color:#fff;font-size:14.5px;letter-spacing:.02em;white-space:nowrap}
 .dock a:active{background:rgba(255,255,255,.12)}
 .dock .ico{width:22px;height:22px}
 @media(min-width:960px){.dock{display:none}}
@@ -333,13 +340,11 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
   <div class="wrap hero__grid">
     <div class="hero__text">
       <span class="eyebrow" data-reveal>Арт-консультант · с 2014 года</span>
-      <h1 data-reveal>Оформление стен для отелей, ресторанов и интерьеров</h1>
+      <h1 data-reveal>Оформление стен для отелей, коммерции и частных интерьеров</h1>
       <p class="lead" data-reveal>Подбор работ, контроль печати и цвета, рамы собственного производства. Тиражи от 20 до 200+ работ — в&nbsp;срок.</p>
       <div class="hero__cta" id="heroCta" data-reveal>
-        <a class="btn btn--ink" href="#contact">Обсудить объект</a>
-        <a class="round" href="https://instagram.com/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
-        <a class="round" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a>
-        <a class="round" href="https://wa.me/79381218645" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+        <a class="btn btn--ink" href="https://wa.me/79381218645?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+        <a class="round" href="tel:+79381218645" aria-label="Позвонить"><svg class="ico"><use href="#i-ph"/></svg></a>
       </div>
     </div>
       <!-- Фишка: стена с работами. Режимы: развеска / сетка / кольцо (ПК и планшет) -->
@@ -354,15 +359,15 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
         </div>
         <div class="wall__stage">
           <div class="axis"></div>
-          <div class="piece" data-k="4" data-cap="Белый багет · широкое паспарту" style="--a:.75;--d:9px"><div class="piece__in"><div class="f f--white f--thin"><div class="f__mat"><div class="art art--botanic"></div></div></div></div></div>
+          <div class="piece" data-k="4" data-cap="Белая рама · широкое паспарту" style="--a:.75;--d:9px"><div class="piece__in"><div class="f f--white f--thin"><div class="f__mat"><div class="art art--botanic"></div></div></div></div></div>
           <div class="piece" data-k="9" data-cap="Зеркало в латунной раме" style="--a:1;--d:5px"><div class="piece__in"><div class="f f--brass f--round f--mirror"><div class="f__mat"><div class="art art--mirror"></div></div></div></div></div>
           <div class="piece" data-k="1" data-cap="Дуб · паспарту · формат 50 × 70" style="--a:.714;--d:12px"><div class="piece__in"><div class="f f--oak"><div class="f__mat"><div class="art art--hills"></div></div></div><span class="dim"><span>50 × 70</span></span></div></div>
-          <div class="piece" data-k="3" data-cap="Чёрный багет · паспарту" style="--a:1.333;--d:8px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sea"></div></div></div><span class="dim dim--top"><span>80 × 60</span></span></div></div>
+          <div class="piece" data-k="3" data-cap="Чёрная рама · паспарту" style="--a:1.333;--d:8px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sea"></div></div></div><span class="dim dim--top"><span>80 × 60</span></span></div></div>
           <div class="piece" data-k="7" data-cap="Дуб · без паспарту" style="--a:1.5;--d:10px"><div class="piece__in"><div class="f f--oak f--float"><div class="f__mat"><div class="art art--mono"></div></div></div><span class="dim"><span>90 × 60</span></span></div></div>
-          <div class="piece" data-k="6" data-cap="Чёрный багет · узкое паспарту" style="--a:.8;--d:6px"><div class="piece__in"><div class="f f--black" style="--mp:6cqw"><div class="f__mat"><div class="art art--fields"></div></div></div></div></div>
-          <div class="piece" data-k="8" data-cap="Чёрный багет · паспарту" style="--a:.714;--d:7px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--arch"></div></div></div></div></div>
+          <div class="piece" data-k="6" data-cap="Чёрная рама · узкое паспарту" style="--a:.8;--d:6px"><div class="piece__in"><div class="f f--black" style="--mp:6cqw"><div class="f__mat"><div class="art art--fields"></div></div></div></div></div>
+          <div class="piece" data-k="8" data-cap="Чёрная рама · паспарту" style="--a:.714;--d:7px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--arch"></div></div></div></div></div>
           <div class="piece" data-k="5" data-cap="Латунь · без паспарту" style="--a:1;--d:4px"><div class="piece__in"><div class="f f--brass f--thin f--float"><div class="f__mat"><div class="art art--line"></div></div></div></div></div>
-          <div class="piece" data-k="2" data-cap="Чёрный багет · паспарту" style="--a:1;--d:5px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sun"></div></div></div></div></div>
+          <div class="piece" data-k="2" data-cap="Чёрная рама · паспарту" style="--a:1;--d:5px"><div class="piece__in"><div class="f f--black f--thin"><div class="f__mat"><div class="art art--sun"></div></div></div></div></div>
         </div>
         <div class="wall__ui wall__ui--bot">
           <span class="cap" id="cap">Наведите на работу</span>
@@ -393,13 +398,13 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
     </div>
     <div>
       <ol class="rows" style="list-style:none">
-        <li class="row" data-reveal><span class="row__n">01</span><h3>Отели и апартаменты</h3><p>Номерной фонд и общественные зоны: тираж по концепции, точно в срок открытия.</p></li>
-        <li class="row" data-reveal><span class="row__n">02</span><h3>Рестораны и кафе</h3><p>Оформление залов под концепцию заведения, сметы в двух вариантах багета.</p></li>
-        <li class="row" data-reveal><span class="row__n">03</span><h3>Фитнес, офисы, коммерция</h3><p>Зеркала в рамах, объёмные рамы-короба, оформление по брендбуку.</p></li>
+        <li class="row" data-reveal><span class="row__n">01</span><h3>Отели и апартаменты</h3><p>Номерной фонд и общественные зоны: тираж по концепции к открытию объекта.</p></li>
+        <li class="row" data-reveal><span class="row__n">02</span><h3>Рестораны и кафе</h3><p>Оформление залов под концепцию заведения, смета в двух вариантах рам.</p></li>
+        <li class="row" data-reveal><span class="row__n">03</span><h3>Фитнес, офисы, коммерция</h3><p>Оформление по брендбуку, рамы-короба, зеркала в рамах в составе объекта.</p></li>
         <li class="row" data-reveal><span class="row__n">04</span><h3>Дизайнеры и комплектаторы</h3><p>Работаю по вашему ТЗ, брендбуку и чертежам. Производство и контроль качества беру на себя.</p></li>
         <li class="row" data-reveal><span class="row__n">05</span><h3>Частные интерьеры</h3><p>Подбор работ под интерьер, паспарту и рамы.</p></li>
       </ol>
-      <p class="also" data-reveal><b>Также:</b> подарки в рамах и рамы-короба для формы, наград и коллекций — для клубов и организаций.</p>
+      <p class="also" data-reveal><b>Также:</b> объёмное оформление в рамах-коробах для клубов и корпоративных коллекций, подарки в рамах для организаций.</p>
     </div>
   </div>
 </section>
@@ -467,7 +472,7 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
           <p class="card__meta">Фитнес-клуб · Ростов-на-Дону</p>
           <h3>World Class Exclusive</h3>
           <p class="card__key">Зеркала в рамах длиной более 5 метров</p>
-          <p class="card__front"><i>Фронт работ:</i> подбор багета, работа в команде с зеркальщиками, декорирование швов.</p>
+          <p class="card__front"><i>Фронт работ:</i> подбор рам, работа в команде с зеркальщиками, декорирование швов.</p>
         </div>
       </article>
 
@@ -536,7 +541,7 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
           <p class="card__meta">Частные объекты</p>
           <h3>Частные интерьеры</h3>
           <p class="card__key">Больше 100 интерьеров с 2014 года</p>
-          <p class="card__front"><i>Фронт работ:</i> подбор работ под интерьер, печать, паспарту, рамы и зеркала.</p>
+          <p class="card__front"><i>Фронт работ:</i> подбор работ под интерьер, печать, паспарту, рамы.</p>
         </div>
       </article>
     </div>
@@ -566,8 +571,8 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
     </div>
     <ol class="steps">
       <li class="step" data-reveal><span class="step__n">01</span><h3>Бриф</h3><p>Объект, задача, сроки. Работаю по ТЗ, брендбуку и чертежам.</p></li>
-      <li class="step" data-reveal><span class="step__n">02</span><h3>Подбор</h3><p>Подбираю изображения под концепцию и довожу качество исходников до печати.</p></li>
-      <li class="step" data-reveal><span class="step__n">03</span><h3>Смета</h3><p>Считаю под объект, обычно в двух вариантах багета, чтобы было из чего выбрать.</p></li>
+      <li class="step" data-reveal><span class="step__n">02</span><h3>Подбор</h3><p>Подбираю изображения под концепцию или заказываю работы у художников, довожу исходники до печати.</p></li>
+      <li class="step" data-reveal><span class="step__n">03</span><h3>Смета</h3><p>Считаю под объект, обычно в двух вариантах рам, например МДФ и дерево.</p></li>
       <li class="step" data-reveal><span class="step__n">04</span><h3>Производство</h3><p>Печать с контролем цвета, паспарту, сборка рам на собственном производстве.</p></li>
       <li class="step" data-reveal><span class="step__n">05</span><h3>Отчёт</h3><p>До упаковки вы получаете фото- и видеоотчёт по каждому изделию.</p></li>
       <li class="step" data-reveal><span class="step__n">06</span><h3>Передача</h3><p>Упаковка партии и передача заказчику с закрывающими документами.</p></li>
@@ -584,10 +589,10 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
     </div>
     <div class="about__txt" data-reveal>
       <span class="eyebrow">Обо мне</span>
-      <h2>Нана Кулиджанова</h2>
-      <p>Арт-консультант. С 2014 года оформляю стены отелей, ресторанов, коммерческих пространств и частных интерьеров.</p>
-      <p>Отвечаю за результат целиком: от подбора изображений до упакованной партии. Со мной работают художники и мастера по рамам, рамы делаем на собственном производстве. Поэтому держу цвет, качество и сроки на тиражах от 20 до 200+ работ.</p>
-      <p class="about__sign">Студия Наны Кулиджановой</p>
+      <h2>Подбор, печать и рамы в одних руках</h2>
+      <p>С 2014 года оформляю стены отелей, ресторанов, коммерческих пространств и частных интерьеров. Отвечаю за результат целиком: от подбора изображений до упакованной партии.</p>
+      <p>Со мной работают художники, они пишут работы под заказ под палитру объекта. Рамы делаем на собственном производстве, поэтому держу цвет, качество и сроки на тиражах от 20 до 200+ работ.</p>
+      <p class="about__sign">Нана Кулиджанова · арт-консультант</p>
     </div>
   </div>
 </section>
@@ -600,11 +605,10 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
       <h2>Коротко об условиях</h2>
     </div>
     <div class="faq" data-reveal>
-      <details><summary>Сколько стоит оформление?</summary><p>Стоимость считается под объект: формат, багет, паспарту и тираж. Смету обычно готовлю в двух вариантах багета.</p></details>
-      <details><summary>Какие сроки?</summary><p>Срок оговариваем индивидуально и фиксируем в счёте-договоре. Для ориентира: 200+ работ для отеля «Любоград» сделали за месяц.</p></details>
-      <details><summary>Как проходит оплата?</summary><p>Оплата 100% по счёту-договору. Упаковка оплачивается отдельно.</p></details>
-      <details><summary>Работаете официально?</summary><p>Да, в формате закрытой частной студии: кассовые чеки, ЭДО, закрывающие документы.</p></details>
-      <details><summary>Как увидеть работы до отправки?</summary><p>После изготовления, перед упаковкой, вы получаете фото- и видеоотчёт по всем изделиям. Доставка осуществляется силами заказчика.</p></details>
+      <details><summary>Сколько стоит оформление?</summary><p>Стоимость считается под объект: формат, рама, паспарту и тираж. Смету обычно готовлю в двух вариантах рам.</p></details>
+      <details><summary>Какие сроки?</summary><p>Срок считаем под объект и фиксируем в счёте-договоре. Для ориентира: 200+ работ для отеля «Любоград» сделали за месяц.</p></details>
+      <details><summary>Работаете официально?</summary><p>Да, в формате закрытой частной студии: кассовые чеки, ЭДО, закрывающие документы. Условия оплаты и сроки фиксируем в счёте-договоре.</p></details>
+      <details><summary>Как увидеть работы до отправки?</summary><p>После изготовления, перед упаковкой, вы получаете фото- и видеоотчёт по всем изделиям.</p></details>
       <details><summary>Работаете с дизайнерами и комплектаторами?</summary><p>Да. Работаю по ТЗ, брендбуку и чертежам. Так сделан Radisson «Горизонт»: 300+ работ в паре с комплектатором.</p></details>
     </div>
   </div>
@@ -617,16 +621,16 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
       <div class="sec__head" data-reveal>
         <span class="eyebrow">Контакты</span>
         <h2>Расскажите об объекте</h2>
-        <p class="lead">Пришлите ТЗ, брендбук или фото стен. Отвечу в мессенджере или по почте.</p>
+        <p class="lead">Пришлите ТЗ, брендбук или фото стен в WhatsApp или позвоните. Сориентирую по срокам и смете.</p>
       </div>
-      <div class="cts" data-reveal>
-        <a class="ct" href="https://instagram.com/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg><span><span class="ct__l">Instagram</span><span class="ct__v">@nanakulidzhanova</span></span><svg class="ico ct__arr"><use href="#i-ar"/></svg></a>
-        <!-- ПРОВЕРИТЬ: ник Telegram @nanakulidzhanova -->
-        <a class="ct" href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg><span><span class="ct__l">Telegram</span><span class="ct__v">@nanakulidzhanova</span></span><svg class="ico ct__arr"><use href="#i-ar"/></svg></a>
-        <a class="ct" href="https://wa.me/79381218645" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span><span class="ct__l">WhatsApp</span><span class="ct__v">+7 938 121-86-45</span></span><svg class="ico ct__arr"><use href="#i-ar"/></svg></a>
-        <a class="ct" href="mailto:nanakulidzhanova@gmail.com"><svg class="ico"><use href="#i-ml"/></svg><span><span class="ct__l">Почта</span><span class="ct__v">nanakulidzhanova@gmail.com</span></span><svg class="ico ct__arr"><use href="#i-ar"/></svg></a>
-        <a class="ct" href="tel:+79381218645"><svg class="ico"><use href="#i-ph"/></svg><span><span class="ct__l">Телефон</span><span class="ct__v">+7 938 121-86-45</span></span><svg class="ico ct__arr"><use href="#i-ar"/></svg></a>
-        <p class="legal">Работаю официально: кассовые чеки, ЭДО, закрывающие документы.</p>
+      <div class="reach" data-reveal>
+        <span class="eyebrow">Телефон и WhatsApp</span>
+        <a class="phone" href="tel:+79381218645">+7 938 121-86-45</a>
+        <div class="reach__btns">
+          <a class="btn btn--light" href="https://wa.me/79381218645?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+          <a class="btn btn--ghost" href="tel:+79381218645"><svg class="ico"><use href="#i-ph"/></svg>Позвонить</a>
+        </div>
+        <p class="legal">Работаю официально, в формате закрытой частной студии: кассовые чеки, ЭДО, закрывающие документы.</p>
       </div>
     </div>
     <footer class="foot">
@@ -639,10 +643,8 @@ h3{font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.01em;line-hei
 
 <!-- Нижняя панель на телефоне: быстрые ссылки -->
 <nav class="dock" id="dock" aria-label="Связаться">
-  <a href="https://instagram.com/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
-  <a href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a>
-  <a href="https://wa.me/79381218645" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
-  <a href="tel:+79381218645" aria-label="Позвонить"><svg class="ico"><use href="#i-ph"/></svg></a>
+  <a href="https://wa.me/79381218645?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="tel:+79381218645"><svg class="ico"><use href="#i-ph"/></svg>Позвонить</a>
 </nav>
 
 <script>
