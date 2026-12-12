@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .btn--sm{height:40px;padding:0 16px;font-size:14px}
 
 /* шапка */
-.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.96);transition:border-color .3s;border-bottom:1px solid transparent}
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:#fff;transition:border-color .3s;border-bottom:1px solid transparent}
 .hdr.is-scrolled{border-bottom-color:var(--line)}
 .hdr__in{display:flex;align-items:center;justify-content:space-between;height:60px}
 .hdr .wordmark{font-size:13px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
@@ -93,17 +93,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 @media(min-width:1024px) and (max-width:1199px){.nav{gap:20px}.lang{margin-left:20px;gap:10px}}
 
 /* ═══ первый экран ═══ */
-.hero{min-height:100vh;min-height:100svh;display:flex;padding:76px 0 20px}
-.hero__in{display:flex;flex-direction:column;width:100%}
+.hero{--av:clamp(76px,16vw,150px);--nk:.108;padding:78px 0 8px}
+.hero__in{display:grid;grid-template-columns:var(--av) minmax(0,1fr);column-gap:16px;grid-template-areas:"pic role" "pic name" "lead lead" "ask ask";width:100%}
 .hero__text{display:contents}
-.hero__role{order:1}
-.hero__name{order:2;font-size:calc((100vw - 2 * var(--pad)) * .104);line-height:.98;margin:10px 0 18px}
-.hero__pic{order:3;margin:0 0 20px}
-.hero__pic img{width:100%;aspect-ratio:4/3;max-height:26svh;object-fit:cover;object-position:50% 18%}
-.hero__ask{order:4}
-.hero__lead{order:5;margin-top:22px}
-.hero__lead .display{font-size:24px}
-.hero__lead p{margin-top:10px}
+.hero__pic{grid-area:pic;margin:0;align-self:center}
+.hero__pic img{width:var(--av);height:var(--av);object-fit:cover;object-position:50% 24%;border-radius:var(--r)}
+.hero__role{grid-area:role;align-self:end;text-transform:none;letter-spacing:.01em;font-size:13px;line-height:1.35}
+.hero__name{grid-area:name;align-self:start;white-space:nowrap;font-size:min(64px,calc((100vw - 2 * var(--pad) - var(--av) - 16px) * var(--nk)));line-height:1.02;margin:6px 0 0}
+.hero__lead{grid-area:lead;margin-top:20px}
+.hero__lead .display{font-size:clamp(21px,4.4vw,30px);line-height:1.22}
+.hero__lead p{display:none}
+.hero__ask{grid-area:ask;margin-top:20px}
+@media(max-width:599px){
+  .hero{min-height:calc(100svh - 71px - env(safe-area-inset-bottom));display:flex;padding-bottom:14px}
+  .hero__in{grid-template-rows:auto auto auto 1fr}
+  .hero__ask{align-self:end}
+}
+@media(max-width:599px) and (max-height:620px){
+  .hero{padding-top:70px}
+  .hero__lead,.hero__ask{margin-top:14px}
+  .hero__lead .display{font-size:19px}
+  .hero{--av:64px}
+  .ask__lead{display:none}
+  .way{padding:8px 0}
+  html[lang=hy] .hero__lead .display{font-size:17px}
+  html[lang=hy] .way__s{display:none}
+}
+html[lang=en] .hero{--nk:.116}
+html[lang=hy] .hero{--nk:.112}
 .ask__lead{font-size:15px;color:var(--slate);margin-top:6px}
 .ways{display:grid;margin-top:10px;border-top:1px solid var(--line)}
 .way{display:grid;grid-template-columns:1fr 16px;align-items:center;column-gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -115,10 +132,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 @media(min-width:1024px){
   .hero{height:100vh;height:100svh;min-height:640px;padding:92px 0 24px}
   .hero__in{height:100%}
-  .hero__in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:stretch}
+  .hero__in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:none;gap:56px;align-items:stretch}
   .hero__text{display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
   .hero__name{font-size:min(10.6cqi,10svh)}
-  .hero__role,.hero__name,.hero__lead,.hero__ask{order:0}
+  .hero__role,.hero__name,.hero__lead,.hero__ask{order:0;grid-area:auto}
+  .hero__role{text-transform:uppercase;letter-spacing:.16em;font-size:12px;line-height:1.5}
+  .hero__name{white-space:normal;line-height:.98}
+  .hero__lead p{display:block}
+  .hero__ask{margin-top:0}
   .hero__name{margin:12px 0 20px}
   .hero__lead{margin:0 0 24px}
   .hero__lead .display{font-size:clamp(26px,min(2.6vw,5.2svh),40px)}
@@ -126,20 +147,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .way{grid-template-columns:auto 1fr 16px;column-gap:16px;padding:12px 0}
   .way__s{grid-row:1;grid-column:2;text-align:right}
   .way .ico{grid-row:1;grid-column:3}
-  .hero__pic{order:0;margin:0;display:flex;flex-direction:column;min-height:0}
+  .hero__pic{order:0;grid-area:auto;align-self:stretch;margin:0;display:flex;flex-direction:column;min-height:0}
   .hero__ph{position:relative;flex:1;min-height:0}
-  .hero__pic img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-position:50% 20%}
+  .hero__pic img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-position:50% 20%;border-radius:0}
   .hero__pic figcaption{margin-top:10px}
 }
 @media(max-width:1023px){.hero__pic figcaption{display:none}}
 /* армянский: глифы выше и шире, поэтому первый экран собран плотнее */
 html[lang=hy] body{line-height:1.42}
-html[lang=hy] .hero__name{font-size:calc((100vw - 2 * var(--pad)) * .088)}
-html[lang=hy] .hero__lead .display{font-size:21px;line-height:1.2}
+html[lang=hy] .hero__lead .display{font-size:clamp(19px,4.1vw,28px);line-height:1.22}
 html[lang=hy] .hero__lead p{font-size:15px}
 html[lang=hy] .way__t{font-size:15px}
 html[lang=hy] .way__s{font-size:12px}
-@media(max-width:1023px){html[lang=hy] .hero__pic img{max-height:19svh}html[lang=hy] .hero__lead{margin-top:16px}html[lang=hy] .hero__lead p{margin-top:6px}html[lang=hy] .way{padding:9px 0}}
+@media(max-width:1023px){html[lang=hy] .way{padding:9px 0}}
 @media(min-width:1024px){
   html[lang=hy] .hero__name{font-size:min(8.6cqi,8.2svh);margin:8px 0 14px}
   html[lang=hy] .hero__lead{margin-bottom:16px}
@@ -167,6 +187,7 @@ html[lang=hy] .way__s{font-size:12px}
 .fmt__tabs button[aria-selected="true"] .fmt__t{color:var(--accent)}
 .fmt__panel{padding-top:28px}
 .fmt__panel[hidden]{display:none}
+@media(min-width:1024px){.fmt__now{display:none}}
 .fmt__role p{font-size:22px;line-height:1.35;font-weight:350;margin-top:10px;max-width:30em}
 .fmt__cols{display:grid;gap:24px;margin-top:28px}
 .fmt__cols h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:450;margin-bottom:10px}
@@ -184,6 +205,19 @@ html[lang=hy] .way__s{font-size:12px}
 .compose textarea:focus{outline:none;border-color:var(--accent)}
 .compose__btns{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:599px){.compose__btns{display:grid}}
+@media(max-width:1023px){
+  .fmt__panel{display:flex;flex-direction:column;padding-top:22px;scroll-margin-top:68px}
+  .fmt__main{display:contents}
+  .fmt__role{order:1}
+  .fmt__role p{font-size:19px}
+  .fmt__now{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:12px 0;margin-bottom:16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
+  .fmt__now span{font-size:16px;color:var(--accent);line-height:1.3}
+  .fmt__now em{font-style:normal;font-size:13px;color:var(--slate);white-space:nowrap;border-bottom:1px solid var(--line)}
+  html[lang=hy] .fmt__role p{font-size:17px}
+  .compose{order:2;margin-top:20px}
+  .compose textarea{min-height:96px}
+  .fmt__cols{order:3;margin-top:32px}
+}
 @media(min-width:1024px){
   .hello{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}
   .hello li{grid-template-columns:1fr;border-top:1px solid var(--line);border-bottom:0;padding:18px 0 4px}
@@ -263,9 +297,9 @@ html[lang=hy] .way__s{font-size:12px}
 @media(max-width:599px){.contact__btns{display:grid}}
 
 /* нижняя панель на телефоне */
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;transform:translateY(160%);transition:transform .5s var(--ease)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:60;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;transform:translateY(160%);transition:transform .5s var(--ease)}
 .dock.is-on{transform:none}
-.dock a{height:50px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+.dock a{height:50px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;white-space:nowrap;min-width:0;padding:0 6px}
 .dock a:first-child{background:var(--accent);color:#fff}
 .dock a:not(:first-child){background:#fff;color:var(--ink);border:1px solid var(--ink)}
 @media(min-width:1024px){.dock{display:none}}
@@ -360,7 +394,7 @@ html[lang=hy] .way__s{font-size:12px}
       </div>
       <div class="fmt__panel" data-f="project" role="tabpanel">
         <div class="fmt__main">
-          <div class="fmt__role"><span class="label">Моя роль</span><p>Ваша концепция остаётся вашей. Я превращаю её в точную спецификацию и сдаю партию в срок, с одной точкой ответственности за цвет и сроки.</p></div>
+          <div class="fmt__role"><button type="button" class="fmt__now"><span>Есть проект или спецификация</span><em>Другой формат</em></button><span class="label">Моя роль</span><p>Ваша концепция остаётся вашей. Я превращаю её в точную спецификацию и сдаю партию в срок, с одной точкой ответственности за цвет и сроки.</p></div>
           <div class="fmt__cols">
             <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Сколько позиций и в каких форматах</li><li>Профили рам, остекление и крепёж: заданы или подбираю я</li><li>Изображения ваши, нужен подбор или работы под заказ</li><li>Дата поставки и куда отгружать</li><li>Нужны ли маркировка по кодам позиций и схема развески</li></ul></div>
             <div class="fmt__side">
@@ -384,7 +418,7 @@ html[lang=hy] .way__s{font-size:12px}
       </div>
       <div class="fmt__panel" data-f="object" role="tabpanel" hidden>
         <div class="fmt__main">
-          <div class="fmt__role"><span class="label">Моя роль</span><p>Веду арт-часть объекта целиком: от технической концепции до партии, готовой к развеске. Если на объекте есть дизайнер, работаю в связке с ним.</p></div>
+          <div class="fmt__role"><button type="button" class="fmt__now"><span>Есть объект, арт-части пока нет</span><em>Другой формат</em></button><span class="label">Моя роль</span><p>Веду арт-часть объекта целиком: от технической концепции до партии, готовой к развеске. Если на объекте есть дизайнер, работаю в связке с ним.</p></div>
           <div class="fmt__cols">
             <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Что за объект: зоны, количество номеров или залов</li><li>Есть ли дизайн-концепция интерьера и бренд-стандарт</li><li>Дата открытия</li><li>Условия эксплуатации: влажные зоны, проходимость, свет</li><li>Нужны ли работы под заказ с передачей прав</li></ul></div>
             <div class="fmt__side">
@@ -408,7 +442,7 @@ html[lang=hy] .way__s{font-size:12px}
       </div>
       <div class="fmt__panel" data-f="home" role="tabpanel" hidden>
         <div class="fmt__main">
-          <div class="fmt__role"><span class="label">Моя роль</span><p>Подбираю работы под архитектуру, свет и пропорции дома. Работаю напрямую или вместе с вашим дизайнером.</p></div>
+          <div class="fmt__role"><button type="button" class="fmt__now"><span>Это мой дом</span><em>Другой формат</em></button><span class="label">Моя роль</span><p>Подбираю работы под архитектуру, свет и пропорции дома. Работаю напрямую или вместе с вашим дизайнером.</p></div>
           <div class="fmt__cols">
             <div><h4>О чём спрошу на старте</h4><ul class="ticks"><li>Какие стены и комнаты, их размеры</li><li>Свет: окна, направленные светильники</li><li>Что стоит у стен: мебель, высота</li><li>Есть ли проект интерьера или дизайнер</li><li>Нужна живопись и графика авторов или работа под заказ</li></ul></div>
             <div class="fmt__side">
@@ -639,7 +673,7 @@ html[lang=hy] .way__s{font-size:12px}
 <nav class="dock" id="dock" aria-label="Связаться">
   <a data-wa="Здравствуйте, Нана. Хочу обсудить задачу." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
   <a href="https://t.me/nanakulidzhanova" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a>
-  <a href="tel:+79381218645"><svg class="ico"><use href="#i-ph"/></svg>Позвонить</a>
+  <a href="tel:+79381218645" class="dock__call"><svg class="ico"><use href="#i-ph"/></svg>Позвонить</a>
 </nav>
 
 <script>
@@ -686,8 +720,8 @@ html[lang=hy] .way__s{font-size:12px}
   } else hdr.classList.add('show-name');
 
   /* меню разделов на телефоне */
-  const mBtn = $('#menuBtn'), mNav = $('#mnav');
-  const setMenu = open => { mNav.hidden = !open; mBtn.setAttribute('aria-expanded', open); mBtn.textContent = open ? mBtn.dataset.close : mBtn.dataset.open; };
+  const mBtn = $('#menuBtn'), mNav = $('#mnav'); let menuOpen = false;
+  const setMenu = open => { menuOpen = open; if (window.__dock) window.__dock(); mNav.hidden = !open; mBtn.setAttribute('aria-expanded', open); mBtn.textContent = open ? mBtn.dataset.close : mBtn.dataset.open; };
   mBtn.addEventListener('click', () => setMenu(mNav.hidden));
   $$('a', mNav).forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -708,11 +742,19 @@ html[lang=hy] .way__s{font-size:12px}
     tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.f === f));
     panels.forEach(p => p.hidden = p.dataset.f !== f);
     if (scroll) {
-      const y = $('#fmt').getBoundingClientRect().top + scrollY - (innerWidth >= 1024 ? 96 : 72);
+      let y;
+      if (innerWidth >= 1024) y = $('#fmt').getBoundingClientRect().top + scrollY - 96;
+      else {
+        const p = panels.find(x => !x.hidden), abs = el => el.getBoundingClientRect().top + scrollY;
+        const wa = $('.js-wa', p), who = $('.who', p);
+        y = Math.max(abs(p) - 68, abs(wa) + wa.offsetHeight - innerHeight + 16);
+        y = Math.min(y, abs(who) - 110);
+      }
       scrollTo({ top: y, behavior: 'smooth' });
     }
   }
   tabs.forEach(t => t.addEventListener('click', () => setFmt(t.dataset.f, false)));
+  $$('.fmt__now').forEach(b => b.addEventListener('click', () => scrollTo({ top: $('#fmt').getBoundingClientRect().top + scrollY - 68, behavior: 'smooth' })));
   $$('.way').forEach(w => w.addEventListener('click', e => { e.preventDefault(); setFmt(w.dataset.f, true); history.replaceState(null, '', '#intro-' + w.dataset.f); }));
   const hf = location.hash.replace('#intro-', '');
   if (tabs.some(t => t.dataset.f === hf)) setFmt(hf, false);
@@ -740,13 +782,14 @@ html[lang=hy] .way__s{font-size:12px}
     pick(who[0]);
   });
 
-  /* нижняя панель на телефоне: после первого экрана и до контактов */
+  /* нижняя панель связи на телефоне: видна с первого экрана */
   const dock = $('#dock'); let heroOut = false, contactIn = false; const composeIn = new Set();
   const totop = $('#totop');
   const upd = () => {
-    dock.classList.toggle('is-on', heroOut && !contactIn && composeIn.size === 0);
-    totop.classList.toggle('is-on', heroOut && composeIn.size === 0);
+    dock.classList.toggle('is-on', !menuOpen && !contactIn && composeIn.size === 0);
+    totop.classList.toggle('is-on', heroOut && !menuOpen && composeIn.size === 0);
   };
+  window.__dock = upd; upd();
   const cio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? composeIn.add(e.target) : composeIn.delete(e.target)); upd(); });
   $$('.compose').forEach(el => cio.observe(el));
   new IntersectionObserver(es => { heroOut = !es[0].isIntersecting; upd(); }, { rootMargin: '-40% 0px 0px 0px' }).observe($('.hero'));
