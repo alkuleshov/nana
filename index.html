@@ -27,7 +27,7 @@
 <link rel="alternate" hreflang="hy" href="https://nanakulidzhanova.studio/hy/">
 <link rel="alternate" hreflang="x-default" href="https://nanakulidzhanova.studio/">
 <title>Нана Кулиджанова — арт-консультант в гостиничном сегменте, производство и комплектация</title>
-<meta name="description" content="Подбираю оформление стен отелей, ресторанов и интерьеров под ключ: от технической концепции и работы с авторами до цветопробы, производства рам и поставки тиража к дате открытия.">
+<meta name="description" content="Реализую полное оформление стен отелей, ресторанов и частных объектов: от технической концепции и работы с авторами до цветопробы, производства рам и поставки тиража к дате открытия.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://nanakulidzhanova.studio/">
 <meta property="og:type" content="profile">
@@ -121,14 +121,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .hero__name{grid-area:name;align-self:start;white-space:nowrap;font-size:min(64px,calc((100vw - 2 * var(--pad) - var(--av) - 16px) * var(--nk)));line-height:1.02;margin:6px 0 0}
 .hero__lead{grid-area:lead;margin-top:20px}
 .hero__lead .display{font-size:clamp(19px,4.8vw,30px);line-height:1.22}
-.hero__lead p{display:none}
+.hero__lead p{margin-top:8px;font-size:13.5px;letter-spacing:.02em;color:var(--slate)}
 .hero__ask{grid-area:ask;margin-top:20px}
 @media(max-width:599px){
+  .ask__lead{display:none}
   .hero{min-height:calc(100svh - 71px - env(safe-area-inset-bottom));display:flex;padding-bottom:14px}
 }
 @media(max-width:599px) and (max-height:620px){
   .hero{padding-top:70px}
   .hero__lead,.hero__ask{margin-top:14px}
+  .hero__lead p{display:none}
   .hero__lead .display{font-size:19px}
   .hero{--av:64px}
   .ask__lead{display:none}
@@ -357,8 +359,8 @@ html[lang=hy] .way__s{font-size:12px}
       <span class="label hero__role" data-reveal>Арт-консультант в гостиничном сегменте</span>
       <p class="wordmark hero__name" data-reveal>Нана<br>Кулиджанова</p>
       <div class="hero__lead" data-reveal>
-        <h1 class="display">Подбираю оформление стен отелей, ресторанов и интерьеров под ключ</h1>
-        <p class="txt">От технической концепции и работы с авторами до цветопробы, производства рам и поставки тиража к дате открытия. С 2014 года.</p>
+        <h1 class="display">Реализую полное оформление стен отелей, ресторанов и частных объектов</h1>
+        <p class="txt hero__spec">Подбор, печать, рамы, арт на заказ · с 2014 года</p>
       </div>
       <div class="hero__ask" data-reveal>
         <span class="label">Знакомство</span>

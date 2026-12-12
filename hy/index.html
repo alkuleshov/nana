@@ -102,14 +102,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .hero__name{grid-area:name;align-self:start;white-space:nowrap;font-size:min(64px,calc((100vw - 2 * var(--pad) - var(--av) - 16px) * var(--nk)));line-height:1.02;margin:6px 0 0}
 .hero__lead{grid-area:lead;margin-top:20px}
 .hero__lead .display{font-size:clamp(19px,4.8vw,30px);line-height:1.22}
-.hero__lead p{display:none}
+.hero__lead p{margin-top:8px;font-size:13.5px;letter-spacing:.02em;color:var(--slate)}
 .hero__ask{grid-area:ask;margin-top:20px}
 @media(max-width:599px){
+  .ask__lead{display:none}
   .hero{min-height:calc(100svh - 71px - env(safe-area-inset-bottom));display:flex;padding-bottom:14px}
 }
 @media(max-width:599px) and (max-height:620px){
   .hero{padding-top:70px}
   .hero__lead,.hero__ask{margin-top:14px}
+  .hero__lead p{display:none}
   .hero__lead .display{font-size:19px}
   .hero{--av:64px}
   .ask__lead{display:none}
@@ -338,8 +340,8 @@ html[lang=hy] .way__s{font-size:12px}
       <span class="label hero__role" data-reveal>Արվեստի խորհրդատու հյուրանոցային ոլորտում</span>
       <p class="wordmark hero__name" data-reveal>Նանա<br>Կուլիջանովա</p>
       <div class="hero__lead" data-reveal>
-        <h1 class="display">Ընտրում եմ հյուրանոցների, ռեստորանների և ինտերիերների պատերի ձևավորումը՝ սկզբից մինչև վերջ</h1>
-        <p class="txt">Տեխնիկական կոնցեպտից և հեղինակների հետ աշխատանքից մինչև գունային փորձատպություն, շրջանակների արտադրություն և խմբաքանակի մատակարարում բացման օրվա համար։ 2014 թվականից։</p>
+        <h1 class="display">Իրականացնում եմ հյուրանոցների, ռեստորանների և մասնավոր օբյեկտների պատերի ամբողջական ձևավորումը</h1>
+        <p class="txt hero__spec">Ընտրություն, տպագրություն, շրջանակներ, պատվերով արվեստ · 2014 թվականից</p>
       </div>
       <div class="hero__ask" data-reveal>
         <span class="label">Ծանոթություն</span>
